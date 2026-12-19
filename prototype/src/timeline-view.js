@@ -16,27 +16,91 @@ let failed = false;
 let cameraAdjustedByUser = false;
 
 const download = document.getElementById('download-model');
+const bundle = document.getElementById('download-bundle');
 const modelInfo = document.getElementById('model-info');
 function modelState(message, ready = false) {
-  download.disabled = !ready;
+  download.disabled = bundle.disabled = !ready;
   modelInfo.textContent = message;
+}
+
+function downloadBlob(blob, filename) {
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function snapshotMesh() {
+  const snapshot = view.mesh.clone();
+  snapshot.geometry = view.mesh.geometry.clone();
+  return snapshot;
+}
+
+async function exportGLB(snapshot) {
+  const {GLTFExporter} = await import('three/addons/GLTFExporter.js');
+  const buffer = await new GLTFExporter().parseAsync(snapshot, {binary:true});
+  return new Blob([buffer], {type:'model/gltf-binary'});
 }
 
 download.onclick = async () => {
   const token = generation;
-  const snapshot = view.mesh.clone();
-  snapshot.geometry = view.mesh.geometry.clone();
+  const snapshot = snapshotMesh();
   const filename = 'snowflake-' + desired.presetId + '-' + growth.time + 'pct.glb';
   modelState('GLB wird erstellt …');
   try {
-    const {GLTFExporter} = await import('three/addons/GLTFExporter.js');
-    const buffer = await new GLTFExporter().parseAsync(snapshot, {binary:true});
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([buffer], {type:'model/gltf-binary'}));
-    link.download = filename;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    downloadBlob(await exportGLB(snapshot), filename);
     if (token === generation) modelState('Download gestartet.', true);
+  } catch (error) {
+    if (token === generation) modelState('Export fehlgeschlagen. ' + error.message, true);
+  } finally {
+    snapshot.geometry.dispose();
+  }
+};
+
+bundle.onclick = async () => {
+  const token = generation;
+  const snapshot = snapshotMesh();
+  const recipe = {...editor.recipe(), time:growth.time};
+  const viewInfo = {
+    cameraPosition:view.camera.position.toArray(),
+    cameraTarget:view.controls.target.toArray(),
+    verticalFov:view.camera.fov,
+    width:view.renderer.domElement.width, height:view.renderer.domElement.height
+  };
+  const name = document.getElementById('recipe-name').value.trim() || 'Schneeflocke';
+  const filename = 'snowflake-' + recipe.presetId + '-' + growth.time + 'pct.zip';
+  modelState('ZIP wird erstellt …');
+  try {
+    // Capture the same camera and mesh before any asynchronous work.
+    view.render();
+    const png = await new Promise((resolve, reject) => {
+      view.renderer.domElement.toBlob(blob => blob ? resolve(blob) : reject(new Error('Bild konnte nicht erstellt werden.')), 'image/png');
+    });
+    const model = await exportGLB(snapshot);
+    const {makeArchive, sha256} = await import('../timeline-archive.js');
+    const json = value => new Blob([JSON.stringify(value, null, 2) + '\n'], {type:'application/json'});
+    const metadata = {
+      name, symbol:'SNOW', description:'Snowflakes · Wachstumstimeline',
+      image:'image.png', animation_url:'model.glb',
+      properties: {files:[{uri:'image.png',type:'image/png'}, {uri:'model.glb',type:'model/gltf-binary'}]}
+    };
+    const files = [
+      ['image.png', png], ['model.glb', model], ['timeline.json', json(recipe)],
+      ['metadata.json', json(metadata)]
+    ];
+    const hashes = {};
+    for (const [path, blob] of files) hashes[path] = await sha256(blob);
+    files.push(['manifest.json', json({
+      format:'snowflakes-preview-v1', sha256:hashes,
+      view:viewInfo
+    })]);
+    files.push(['PUBLISH.txt', new Blob([
+      'Preview bundle. Upload image.png and model.glb to durable storage. Replace the relative URIs in metadata.json with the published URIs, upload that JSON and use its URI when minting. The manifest covers the original local files; editing metadata changes its hash. No mint was performed.\n'
+    ], {type:'text/plain'})]);
+    downloadBlob(await makeArchive(files), filename);
+    if (token === generation) modelState('ZIP-Download gestartet.', true);
   } catch (error) {
     if (token === generation) modelState('Export fehlgeschlagen. ' + error.message, true);
   } finally {

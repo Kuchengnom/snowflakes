@@ -2,6 +2,24 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
+const {createHash} = require('node:crypto');
+
+function unzipStored(bytes) {
+  const files = {};
+  let offset = 0;
+  while (bytes.readUInt32LE(offset) === 0x04034b50) {
+    assert.equal(bytes.readUInt16LE(offset + 8), 0);
+    const size = bytes.readUInt32LE(offset + 18);
+    const nameLength = bytes.readUInt16LE(offset + 26);
+    const extraLength = bytes.readUInt16LE(offset + 28);
+    const name = bytes.toString('utf8', offset + 30, offset + 30 + nameLength);
+    const start = offset + 30 + nameLength + extraLength;
+    files[name] = bytes.subarray(start, start + size);
+    offset = start + size;
+  }
+  assert.equal(bytes.readUInt32LE(offset), 0x02014b50);
+  return files;
+}
 
 (async () => {
   const browser = await chromium.launch({channel:'chrome', args:['--enable-unsafe-webgpu']});
@@ -42,6 +60,20 @@ const fs = require('node:fs/promises');
     await page.fill('#recipe-name','Test <A>');
     await page.click('#save-recipe button');
     const first = await exportModel();
+    const [archive] = await Promise.all([page.waitForEvent('download'), page.click('#download-bundle')]);
+    const files = unzipStored(await fs.readFile(await archive.path()));
+    assert.deepEqual(Object.keys(files).sort(), ['PUBLISH.txt','image.png','manifest.json','metadata.json','model.glb','timeline.json']);
+    assert.equal(files['image.png'].subarray(0,8).toString('hex'), '89504e470d0a1a0a');
+    assert(first.equals(files['model.glb']));
+    assert.deepEqual(JSON.parse(files['timeline.json']), original);
+    const metadata = JSON.parse(files['metadata.json']);
+    assert.equal(metadata.name, 'Test <A>');
+    assert.equal(metadata.image, 'image.png');
+    assert.equal(metadata.animation_url, 'model.glb');
+    for (const [name, hash] of Object.entries(JSON.parse(files['manifest.json']).sha256)) {
+      assert.equal(createHash('sha256').update(files[name]).digest('hex'), hash);
+    }
+    console.log('NFT preview ZIP verified');
     await page.reload();
     await page.selectOption('#growth-mode', 'schematic');
     await page.selectOption('#form-preset', '2');

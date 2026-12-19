@@ -1,0 +1,26 @@
+{
+  "name": "Snowflakes / Study 01",
+  "symbol": "SNOW",
+  "description": "A plate grown through four intervals of synthetic ledger activity.",
+  "image": "100.png",
+  "animation_url": "model.glb",
+  "properties": {
+    "files": [
+      {
+        "uri": "100.png",
+        "type": "image/png",
+        "sha256": "10dfa57020cfc5819d11a6ce337b6cb4ddfc6313bb93ce7c0e6150b706eb8a6a"
+      },
+      {
+        "uri": "model.glb",
+        "type": "model/gltf-binary",
+        "sha256": "2a0dd8d2e1999dd984e28d071a3359f9dce98dd6577003029e4720973aee2e5a"
+      },
+      {
+        "uri": "score.json",
+        "type": "application/json",
+        "sha256": "0f19c4391684d73fb5b41f8fe9414848f834b9782a5e9a3fff3a1f8058c7cb16"
+      }
+    ]
+  }
+}
