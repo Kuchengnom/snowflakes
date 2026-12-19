@@ -63,6 +63,15 @@ export function paramsFromHash(hash) {
   return Object.keys(out).length ? out : null;
 }
 
+// Preset, dessen Werte exakt den aktuellen Parametern entsprechen (sonst null)
+export function matchPreset(p) {
+  const keys = ['nx', 'nz', 'dx', 'gamma', 'u0', 'lsat', 'exy', 'ez', 'boundary', 'reg', 'kA2'];
+  for (const [id, preset] of Object.entries(PRESETS)) {
+    if (keys.every((k) => Number(preset.values[k]) === Number(p[k]))) return id;
+  }
+  return null;
+}
+
 export function buildControls(container, presetContainer, params, { onLive, onRestart, onPreset }) {
   const inputs = {};
   container.innerHTML = '';
@@ -70,9 +79,9 @@ export function buildControls(container, presetContainer, params, { onLive, onRe
     const row = document.createElement('div');
     row.className = 'row';
     const field = def.type === 'select'
-      ? `<select>${def.options.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>`
-      : `<input type="range" min="${def.min}" max="${def.max}" step="${def.step}">`;
-    row.innerHTML = `<label><span>${def.label}</span><span></span></label>
+      ? `<select id="p-${def.key}">${def.options.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>`
+      : `<input type="range" id="p-${def.key}" min="${def.min}" max="${def.max}" step="${def.step}">`;
+    row.innerHTML = `<label for="p-${def.key}"><span>${def.label}</span><span></span></label>
       ${field}
       <div class="hint">${def.hint}${def.live ? '' : ' · startet neu'}</div>`;
     const input = row.querySelector('input, select');
@@ -93,10 +102,20 @@ export function buildControls(container, presetContainer, params, { onLive, onRe
   for (const [id, preset] of Object.entries(PRESETS)) {
     const b = document.createElement('button');
     b.textContent = preset.label;
+    b.dataset.preset = id;
+    b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', () => onPreset(id));
     presetContainer.appendChild(b);
   }
+  const markPreset = (p) => {
+    const id = matchPreset(p);
+    for (const b of presetContainer.querySelectorAll('button')) {
+      b.setAttribute('aria-pressed', String(b.dataset.preset === id));
+    }
+  };
+  markPreset(params);
   return {
+    markPreset,
     set(p) {
       for (const def of PARAMS) {
         if (p[def.key] === undefined) continue;

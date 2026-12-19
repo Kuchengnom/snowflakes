@@ -25,7 +25,18 @@ function showError(msg) {
   el.textContent = msg;
 }
 
+// Mobil: Parameter klappen als Blatt unter dem Kristall auf
+function setupPanelToggle() {
+  const panel = $('panel');
+  const toggle = $('btn-panel');
+  toggle.addEventListener('click', () => {
+    const open = panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+}
+
 async function main() {
+  setupPanelToggle();
   let solver;
   try {
     solver = await PhaseFieldSolver.create();
@@ -41,6 +52,7 @@ async function main() {
   let lastMeshStep = -1;
 
   const restart = () => {
+    ui?.markPreset(params);
     solver.reset(params);
     history.replaceState(null, '', paramsToHash(params));
     const ext = Math.max(params.nx, params.ny, params.nz) * params.dx;
@@ -49,9 +61,11 @@ async function main() {
     lastMeshStep = -1;
   };
 
-  const ui = buildControls($('controls'), $('presets'), params, {
+  let ui;
+  ui = buildControls($('controls'), $('presets'), params, {
     onLive(key, value) {
       params[key] = value;
+      ui.markPreset(params);
       // u0 ist bei begrenzter Dampfmenge nur Anfangswert: Neustart
       if (key === 'u0' && params.boundary !== BOUNDARY.reservoir) {
         restart();
@@ -99,7 +113,16 @@ async function main() {
       { binary: true },
     );
   };
-  $('btn-link').onclick = () => navigator.clipboard?.writeText(location.href);
+  $('btn-link').onclick = async () => {
+    const btn = $('btn-link');
+    try {
+      await navigator.clipboard.writeText(location.href);
+      btn.textContent = 'Kopiert';
+    } catch {
+      btn.textContent = 'Nicht kopiert';
+    }
+    setTimeout(() => { btn.textContent = 'Link kopieren'; }, 1600);
+  };
 
   restart();
 
