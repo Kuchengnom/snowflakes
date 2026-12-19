@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowflakes · Study 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#e9f1fb;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1100px,90%);margin:auto}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:24px 0;border-bottom:1px solid #354159}footer{border:0;border-top:1px solid #354159;font-size:14px}
+small,.line,header{font:12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:#a6bfd1}
+a{color:#c1dfed;text-underline-offset:5px}section{display:grid;grid-template-columns:55% 1fr;align-items:center;gap:4%}
+article{padding:24px 0}h1{font:normal clamp(38px,5vw,68px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:15px 0}
+p{color:#b4c6d8;max-width:45ch}img{display:block;width:100%}#view{max-height:60vh;object-fit:contain}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 24px}
+button{color:#a6bfd1;background:none;border:0;border-top:1px solid #3c465d;padding:4px 0 10px;cursor:pointer;font:13px system-ui}
+button[aria-pressed=true],button:hover{color:#fff;border-color:#ffc78d}button:focus-visible{outline:2px solid #ffc78d}
+.line{color:#ffc78d;margin-top:30px}h2{font:normal 26px Georgia,serif;margin:8px 0}#note{min-height:5em;margin:0}
+@media(max-width:720px){section{display:flex;flex-direction:column}#view{height:32vh}header,footer{padding:12px 0}article{padding:0}.line{margin-top:16px}nav{gap:4px}small,header{font-size:10px}#note{min-height:6em}}
+</style>
+<main>
+<header><span>Snowflakes　/　Study 01</span><span>Local mint rehearsal</span></header>
+<section>
+<img id="view" src="100.png" alt="The finished hexagonal ice plate">
+<article>
+<small>Four intervals of invented weather</small>
+<h1>Time as material</h1>
+<p>One seed meets four changes in the air. Choose a moment below to see how much of the plate had already formed.</p>
+<div aria-live="polite">
+<div class="line"><span id="step">04 / 04</span><span id="percent">100%</span></div>
+<h2 id="title">The last edge</h2>
+<p id="note">The fourth interval closes. The token now points to a portrait, a turnable model and the record of growth.</p>
+</div>
+</article></section>
+<nav aria-label="Growth stages"></nav>
+<footer><span>One token · LiteSVM · No public mint</span>
+<a id="replay" href="../timeline.html?study=01">Replay in studio</a><a href="model.glb" download>3D model</a><a href="study.zip" download>Viewer export</a><a href="score.json">Growth record</a><a href="metadata.json">Metadata</a><a href="receipt.json">Mint receipt</a></footer>
+</main>
+<script>
+if(location.protocol==='file:')document.querySelector('#replay').hidden=true;
+const stages=[
+['Seed','A small disc of ice','The local token begins with a picture of the seed. The outline of its future edge is still open.'],
+['I','A quiet beginning','In this imagined ledger, 20 transactions pass per slot. The disc draws vapour from the air around it.'],
+['II','A rush of activity','Traffic rises to 90 per slot. The air grows richer in vapour. The proportion of failed transactions nudges growth towards the vertical.'],
+['III','A lull','The count falls to 35 per slot. New ice gathers around the shape left by the two earlier intervals.'],
+['IV',document.querySelector('h2').textContent,document.querySelector('#note').textContent]];
+const nav=document.querySelector('nav');
+stages.forEach(([label,title,note],i)=>{
+ const btn=document.createElement('button');
+ btn.innerHTML='<img src="'+25*i+'.png" alt="">'+label;
+ btn.setAttribute('aria-pressed',String(i===4));
+ btn.onclick=()=>{
+  for(const other of nav.children)other.setAttribute('aria-pressed',String(other===btn));
+  document.querySelector('#view').src=25*i+'.png';
+  document.querySelector('#view').alt=title;
+  document.querySelector('#step').textContent='0'+i+' / 04';
+  document.querySelector('#percent').textContent=i*25+'%';
+  document.querySelector('#title').textContent=title;
+  document.querySelector('#note').textContent=note;
+ };
+ nav.append(btn);
+});
+</script></html>

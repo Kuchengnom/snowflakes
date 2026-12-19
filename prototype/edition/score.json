@@ -1,0 +1,126 @@
+{
+  "simulation": "synthetic observations",
+  "model": {
+    "contract/score.mjs": "f5bf355ff388a96ebe962f5d5c250bbc03f9ab0a2f7fde9aa1e54cf37b186474",
+    "prototype/src/sim/solver.js": "214567782b18142d281359170053d777084cbe3b1cbfc84faa0148c063d59048",
+    "prototype/src/sim/timeline.js": "bc3531f55bba952dcc34ff5ade82549d948d4a85cf3b381c4b67fbc47c8e274b",
+    "prototype/src/sim/anisotropy.js": "24e7f398dadc852be26ca31e08744404fd93981f22122560c1a4d99b750d60f8"
+  },
+  "state": {
+    "mint": "fixture-01",
+    "recorder": "studio",
+    "slot": 1000,
+    "span": 100,
+    "modelHash": "b4a042b932faf8f16cb8d1b7f593fbd251fb3dcead4127e0bfad8473deecbed2",
+    "version": 1,
+    "phase": "sealed",
+    "history": [
+      {
+        "index": 0,
+        "start": 1000,
+        "end": 1100,
+        "now": 1105,
+        "transactions": 2000,
+        "failures": 0,
+        "sourceHash": "2bac7d0e426595a0a0780ef51203ba380a6319f93a606b2c4f16d0e8e036dfbc",
+        "humidity": 370,
+        "gamma": 250
+      },
+      {
+        "index": 1,
+        "start": 1100,
+        "end": 1200,
+        "now": 1205,
+        "transactions": 9000,
+        "failures": 900,
+        "sourceHash": "66d23fec80793f62bbde6a363b46f76581265139906f833229e840f836c80263",
+        "humidity": 440,
+        "gamma": 260
+      },
+      {
+        "index": 2,
+        "start": 1200,
+        "end": 1300,
+        "now": 1305,
+        "transactions": 3500,
+        "failures": 175,
+        "sourceHash": "360c417734e0e95a0a93861ac9e91ea2e561f58c378e318e49e92ecbb4c61673",
+        "humidity": 385,
+        "gamma": 255
+      },
+      {
+        "index": 3,
+        "start": 1300,
+        "end": 1400,
+        "now": 1405,
+        "transactions": 6000,
+        "failures": 0,
+        "sourceHash": "b3250631a7ba28366fd0622e89753a530ecb77aa080e9972a76d914dc3e1cbaf",
+        "humidity": 410,
+        "gamma": 250
+      }
+    ]
+  },
+  "recipe": {
+    "presetId": "9",
+    "mode": "gpu",
+    "time": 100,
+    "boundary": "reservoir",
+    "tracks": {
+      "gamma": [
+        {
+          "time": 0,
+          "value": 0.25,
+          "interpolation": "hold"
+        },
+        {
+          "time": 25,
+          "value": 0.26,
+          "interpolation": "hold"
+        },
+        {
+          "time": 50,
+          "value": 0.255,
+          "interpolation": "hold"
+        },
+        {
+          "time": 75,
+          "value": 0.25,
+          "interpolation": "hold"
+        },
+        {
+          "time": 100,
+          "value": 0.25,
+          "interpolation": "hold"
+        }
+      ],
+      "u": [
+        {
+          "time": 0,
+          "value": 0.37,
+          "interpolation": "hold"
+        },
+        {
+          "time": 25,
+          "value": 0.44,
+          "interpolation": "hold"
+        },
+        {
+          "time": 50,
+          "value": 0.385,
+          "interpolation": "hold"
+        },
+        {
+          "time": 75,
+          "value": 0.41,
+          "interpolation": "hold"
+        },
+        {
+          "time": 100,
+          "value": 0.41,
+          "interpolation": "hold"
+        }
+      ]
+    }
+  }
+}

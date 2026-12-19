@@ -48,6 +48,26 @@
     } catch { status.textContent = 'Browserspeicher nicht verfügbar.'; }
   }
 
+  // Only accept the bundled score. A slow response must not replace a user's edits.
+  if (new URLSearchParams(location.search).get('study') === '01' && location.protocol !== 'file:') {
+    const initial = editor.state;
+    const controller = new AbortController();
+    window.addEventListener('growth-request', () => controller.abort(), {once:true});
+    fetch('./edition/score.json', {signal:controller.signal})
+      .then(response => response.json())
+      .then(({recipe}) => {
+        if (controller.signal.aborted || initial.revision !== editor.state.revision) return;
+        editor.restore({...recipe,time:0});
+        $('play').click();
+      })
+      .catch(error => {
+        if (error.name !== 'AbortError') {
+          status.textContent = 'Studie konnte nicht geladen werden.';
+          dialog.showModal();
+        }
+      });
+  }
+
   $('open-library').onclick = () => {
     if (editor.state.playing) $('play').click();
     const title = $('form-preset').selectedOptions[0].text + ' · ' + editor.time.toFixed(1) + ' %';
