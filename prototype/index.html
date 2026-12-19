@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
   <title>Snowflakes – Phasenfeld-Prototyp</title>
   <link rel="stylesheet" href="./src/ui/style.css">
   <script type="importmap">
@@ -15,27 +16,46 @@
   </script>
 </head>
 <body>
-  <div id="viewport"></div>
-  <aside id="panel">
-    <h1>Snowflakes</h1>
-    <p class="sub">3D-Phasenfeldmodell nach Demange et al. 2017</p>
-    <p><a style="color:#9cc4ff" href="./timeline.html">Wachstumstimeline mit Deckelsäule öffnen</a></p>
-    <p><a style="color:#9cc4ff" href="./timeline.html?view=weather">3D-Wetterdemo öffnen</a></p>
-    <div id="presets"></div>
-    <div id="controls"></div>
-    <div class="buttons">
+  <div id="viewport" aria-label="Drehbare Ansicht des simulierten Kristalls"></div>
+  <aside id="panel" aria-label="Simulation">
+    <div class="panel-head">
+      <div>
+        <h1>Snowflakes</h1>
+        <p class="sub">3D-Phasenfeldmodell nach Demange et al. 2017</p>
+      </div>
+      <button id="btn-panel" class="panel-toggle" aria-expanded="false" aria-controls="panel-body">Parameter</button>
+    </div>
+    <div class="buttons transport">
       <button id="btn-run">Pause</button>
       <button id="btn-reset">Neu starten</button>
     </div>
-    <div class="buttons">
-      <button id="btn-png">PNG</button>
-      <button id="btn-glb">GLB</button>
-      <button id="btn-link">Link kopieren</button>
+    <div id="panel-body">
+      <section>
+        <h2>Form</h2>
+        <div id="presets"></div>
+      </section>
+      <section>
+        <h2>Parameter</h2>
+        <div id="controls"></div>
+      </section>
+      <section>
+        <h2>Export</h2>
+        <div class="buttons">
+          <button id="btn-png">PNG</button>
+          <button id="btn-glb">GLB</button>
+          <button id="btn-link">Link kopieren</button>
+        </div>
+        <pre id="stats"></pre>
+      </section>
+      <section class="more">
+        <h2>Weitere Ansichten</h2>
+        <a href="./timeline.html">Wachstumstimeline mit Deckelsäule</a>
+        <a href="./timeline.html?view=weather">3D-Wetterdemo</a>
+      </section>
+      <p class="note">Modell: <a href="https://doi.org/10.1038/s41524-017-0015-1" target="_blank" rel="noopener">npj Comput. Mater. 3, 15 (2017)</a></p>
     </div>
-    <pre id="stats"></pre>
-    <p class="note">Modell: <a href="https://doi.org/10.1038/s41524-017-0015-1" target="_blank" rel="noopener">npj Comput. Mater. 3, 15 (2017)</a></p>
   </aside>
-  <div id="error" hidden></div>
+  <div id="error" role="alert" hidden></div>
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>

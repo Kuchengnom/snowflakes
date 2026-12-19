@@ -33,11 +33,14 @@ export function createScene(container) {
   mesh.name = 'snowflake';
   scene.add(mesh);
 
-  addEventListener('resize', () => {
-    camera.aspect = container.clientWidth / container.clientHeight;
+  // Container statt Fenster beobachten: Auf Mobilgeräten ändert das Parameterblatt die Höhe
+  new ResizeObserver(() => {
+    const w = container.clientWidth, h = container.clientHeight;
+    if (!w || !h) return;
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(container.clientWidth, container.clientHeight);
-  });
+    renderer.setSize(w, h);
+  }).observe(container);
 
   return {
     renderer, scene, camera, controls, mesh,
