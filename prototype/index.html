@@ -25,6 +25,12 @@
       </div>
       <button id="btn-panel" class="panel-toggle" aria-expanded="false" aria-controls="panel-body">Parameter</button>
     </div>
+    <section id="fallback" hidden>
+      <h2>Einfache Ansicht</h2>
+      <p>Vorberechneter Kristall aus <a href="./edition/">Study 01</a>. Die Live-Simulation braucht WebGPU: Safari ab iOS/iPadOS 26 oder macOS 26, aktuelles Chrome oder Edge.</p>
+      <p class="hint" id="fallback-reason"></p>
+      <a href="./timeline.html">Schematische Wachstumsvorschau</a>
+    </section>
     <div class="buttons transport">
       <button id="btn-run">Pause</button>
       <button id="btn-reset">Neu starten</button>
@@ -38,7 +44,7 @@
         <h2>Parameter</h2>
         <div id="controls"></div>
       </section>
-      <section>
+      <section class="export">
         <h2>Export</h2>
         <div class="buttons">
           <button id="btn-png">PNG</button>

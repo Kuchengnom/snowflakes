@@ -56,6 +56,13 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 .transport { margin: 12px 0; }
 #stats { color: var(--muted); font: 11px/1.5 var(--mono); margin: 12px 0 0; white-space: pre-wrap; }
 #stats:empty { display: none; }
+#error .buttons { margin: 12px 0 0; }
+#fallback { margin-top: 12px; }
+#fallback p { margin: 0 0 8px; }
+#fallback .hint { color: var(--faint); font-size: 11px; }
+#fallback > a { display: block; padding: 4px 0; }
+body.fallback .transport, body.fallback #panel-body > section:not(.export):not(.more),
+body.fallback #stats { display: none; }
 #error { position: fixed; left: 50%; top: 40%; transform: translateX(-50%); width: min(480px, calc(100% - 32px)); padding: 16px;
   background: #3a1420; border: 1px solid #7a2a3c; border-radius: 8px; }
 

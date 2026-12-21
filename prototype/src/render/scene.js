@@ -52,6 +52,11 @@ export function createScene(container) {
       mesh.geometry.dispose();
       mesh.geometry = g;
     },
+    setGeometry(g) {
+      if (!g.attributes.normal) g.computeVertexNormals();
+      mesh.geometry.dispose();
+      mesh.geometry = g;
+    },
     render() {
       controls.update();
       renderer.render(scene, camera);
