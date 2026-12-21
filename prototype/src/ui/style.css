@@ -1,0 +1,19 @@
+html, body { margin: 0; height: 100%; background: #0b1020; color: #dde6f3; font: 13px/1.4 system-ui, sans-serif; overflow: hidden; }
+#viewport { position: fixed; inset: 0; }
+#panel { position: fixed; top: 12px; right: 12px; width: 270px; max-height: calc(100% - 24px); overflow: auto;
+  background: rgba(14, 20, 38, 0.88); border: 1px solid #26314f; border-radius: 8px; padding: 12px 14px; }
+h1 { font-size: 16px; margin: 0; }
+.sub, .note { color: #8b98b3; margin: 2px 0 10px; }
+.note a { color: #9cc4ff; }
+.row { margin: 8px 0; }
+.row label { display: flex; justify-content: space-between; }
+.row label span:last-child { font-variant-numeric: tabular-nums; color: #9cc4ff; }
+.row input[type=range] { width: 100%; }
+.row .hint { color: #6f7c97; font-size: 11px; }
+.buttons, #presets { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+button { flex: 1; background: #1c2742; color: #dde6f3; border: 1px solid #33446d; border-radius: 5px; padding: 5px 6px; cursor: pointer; }
+button:hover { background: #26345a; }
+button.active { border-color: #9cc4ff; }
+#stats { color: #8b98b3; font-size: 11px; margin: 8px 0 0; white-space: pre-wrap; }
+#error { position: fixed; left: 50%; top: 40%; transform: translateX(-50%); max-width: 480px; padding: 16px;
+  background: #3a1420; border: 1px solid #7a2a3c; border-radius: 8px; }

@@ -1,0 +1,19 @@
+{
+  "environment": "LiteSVM local only",
+  "standard": "Token-2022",
+  "mint": "CJ5VfbwBi174DGkdzwaiyjdJ6S9W34E3zKQr5d5M3XfG",
+  "owner": "6xF2nVp7KfQidhSdGpgAPAcqsioH9XCjnqgsKmooGR39",
+  "tokenAccount": "H34zMi69pFubJ2a4Yr44KUzuqwAWBrbMhKgFGBHckDn6",
+  "supply": "1",
+  "decimals": 0,
+  "mintAuthority": null,
+  "metadata": {
+    "name": "Snowflakes / Study 01",
+    "symbol": "SNOW",
+    "uri": "http://127.0.0.1:8734/prototype/edition/metadata.json"
+  },
+  "seedUri": "http://127.0.0.1:8734/prototype/edition/seed.json",
+  "metadataLocked": true,
+  "sha256": "b9d66e0252d3287df412f3ff23644b2a4cf00d02f965430a145eb66d9b283433",
+  "transactions": 3
+}

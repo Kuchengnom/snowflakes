@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebGPU preset regression</title>
+  <style>
+    body { margin: 2rem auto; max-width: 75rem; padding: 0 1rem; color: #17252d; font: 15px/1.45 system-ui, sans-serif; }
+    h1 { font-size: 1.5rem; }
+    #status { padding: .8rem 1rem; background: #eaf3f7; border-radius: .5rem; }
+    #status[data-state="fail"] { color: #7f1d1d; background: #fee2e2; }
+    #status[data-state="pass"] { color: #14532d; background: #dcfce7; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-variant-numeric: tabular-nums; }
+    th, td { border-bottom: 1px solid #d5e0e5; text-align: left; padding: .45rem .55rem; }
+    th { background: #f3f7f9; position: sticky; top: 0; }
+    pre { overflow: auto; padding: 1rem; background: #f5f7f8; }
+    iframe { position: absolute; width: 1px; height: 1px; left: -10000px; border: 0; }
+  </style>
+</head>
+<body>
+  <h1>WebGPU preset regression</h1>
+  <p>From the repository root, run <code>python3 -m http.server 8000</code>, then open <code>http://localhost:8000/tests/webgpu-presets/</code> in a WebGPU-enabled browser.</p>
+  <p id="status" data-state="running">Loading studio presets and starting WebGPU…</p>
+  <iframe id="studio" title="Studio preset source" src="../../prototype/timeline.html"></iframe>
+  <table>
+    <thead><tr><th>Preset</th><th>Boundary mode</th><th>Field check</th><th>Ice voxels</th><th>Contact faces</th><th>Max |phi| delta</th></tr></thead>
+    <tbody id="results"></tbody>
+  </table>
+  <h2>Capped-column checkpoints</h2>
+  <pre id="capped"></pre>
+  <h2>Machine-readable results</h2>
+  <pre id="json">Waiting…</pre>
+  <script type="module" src="./regression.js"></script>
+</body>
+</html>

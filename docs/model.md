@@ -18,3 +18,5 @@ _Wird aus dem Paper übertragen (Schritt 1)._
 ## Diskretisierung
 
 _Gittergröße, Zeitschritt, Randbedingungen der GPU-Umsetzung. Paper: 400×400×64._
+
+Aktueller Stand der Implementierung und nächste Prüfschritte: [Solver and timeline handoff](solver-handoff.md).

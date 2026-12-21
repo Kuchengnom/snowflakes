@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sternkristall · Wachstumstimeline</title>
+  <link rel="stylesheet" href="timeline.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <script defer src="timeline-crystal.js"></script>
+  <script defer src="timeline-presets.js"></script>
+  <script defer src="timeline-plates.js"></script>
+  <script defer src="timeline-forms.js"></script>
+  <script defer src="timeline-editor.js"></script>
+  <script defer src="timeline-library.js"></script>
+  <script defer src="./timeline-start.js"></script>
+</head>
+<body>
+  <header><a href="../">Snowflakes</a><span>Kristallstudio</span><label class="picker">Ansicht <select id="growth-mode"><option value="weather">Wetter · Tropfenfall</option><option selected value="gpu">WebGPU-Simulation</option><option value="schematic">Schema</option></select></label><label class="form-picker">Dampfrand <select id="vapour-boundary" title="Geschlossen: u bestimmt den Startwert. Reservoir: u steuert auch den Dampf außerhalb des Gitters."><option value="closed">Geschlossen</option><option value="reservoir">Reservoir</option></select></label><label class="form-picker">Kristallform <select id="form-preset"><option value="classic">Klassisches Schneesymbol</option></select></label><a class="model-link" href="./branched.html">Verzweigtes 3D-Beispiel</a><button id="browse-forms">Formübersicht</button><button id="reset">Form zurücksetzen</button></header>
+  <dialog id="library" aria-labelledby="library-title">
+    <div class="gallery-head"><h2 id="library-title">Meine Schneeflocken</h2><form method="dialog"><button>Schließen</button></form></div>
+    <p id="snapshot"></p>
+    <button id="download-model" disabled>3D-Modell herunterladen (.glb)</button>
+    <button id="download-bundle" disabled>NFT-Vorschau als ZIP</button>
+    <p>Das ZIP enthält Modell, Bild, Timeline und Metadaten als Vorlage. Für einen Mint müssen die Dateien veröffentlicht und die Metadaten-URLs angepasst werden.</p>
+    <p><a style="color:inherit" href="./edition/index.html" target="_blank" rel="noopener">Studie 01 · Lokale NFT-Vorschau ansehen</a></p>
+    <p id="model-info" role="status"></p>
+    <h3>Timeline in diesem Browser speichern</h3>
+    <p>Beim Laden wird der Kristall mit der aktuellen Solver-Version bis zum gespeicherten Zeitpunkt neu berechnet. Nach Solver-Änderungen kann die Form anders aussehen. Beim Löschen der Websitedaten gehen die Einträge verloren.</p>
+    <form id="save-recipe">
+      <input id="recipe-name" aria-label="Name der Schneeflocke" maxlength="80" required placeholder="Name der Schneeflocke">
+      <button>Speichern</button>
+    </form>
+    <p id="save-status" role="status"></p>
+    <ul id="saved-recipes"></ul>
+  </dialog>
+  <dialog id="form-gallery" aria-labelledby="gallery-title">
+    <div class="gallery-head"><h2 id="gallery-title">Kristallform wählen</h2><form method="dialog"><button>Schließen</button></form></div>
+    <p>Die Nummern entsprechen <a href="https://arxiv.org/pdf/1611.03394#page=4" target="_blank" rel="noopener">Abb. 3 bei Demange et al.</a> Die Bilder sind schematische Zielformen. Jede Auswahl lädt die darunter angegebenen Γ- und u-Werte als bearbeitbare Kurven. Die 3D-Simulation verwendet denselben einfachen Startkeim; gleiche Kurven erzeugen daher gleiche Ergebnisse. Die Zielformen sind noch nicht für die 3D-Simulation validiert. Beim geschlossenen Dampfrand bestimmt u nur den Anfangswert; spätere u-Änderungen wirken nur mit Reservoir.</p>
+    <div id="form-grid"></div>
+  </dialog>
+  <main>
+    <section class="stage" aria-label="Kristallvorschau">
+      <div class="weather-caption" hidden><h1>Tropfenfall</h1><p>Nebeldichte nach Übersättigung</p></div>
+      <div class="caption"><h1 id="form-title">Sternkristall</h1><p id="form-detail">Sechs Arme mit paarigen Seitenästen</p><a id="field-guide" href="https://arxiv.org/pdf/1910.06389#page=408" target="_blank" rel="noopener">Feldführer · S. 407</a></div>
+      <div id="weather-stage" hidden role="img" aria-label="Wassertropfen über einer Schneedecke im Nebel"></div>
+      <div id="gpu-stage" aria-label="Drehbare simulierte Eisoberfläche"></div>
+      <canvas id="crystal" role="img" aria-label="Schematische Ansicht der ausgewählten Kristallform"></canvas>
+      <div class="legend"><i></i> <span id="growth-status">WebGPU wird geladen …</span></div>
+      <output id="phase" aria-label="Aktuelle Wachstumsparameter"></output>
+    </section>
+    <section class="dock" aria-label="Wachstumstimeline">
+      <div class="dock-head"><h2>Wachstumstimeline</h2><button id="open-library">Speichern &amp; Export</button><button id="play">Abspielen</button><output id="time" aria-label="Modellzeit">100</output></div>
+      <div class="row ruler"><span>Modellzeit</span><div class="scale"><div class="ticks" aria-hidden="true"><b>0</b><b>25</b><b>50</b><b>75</b><b>100</b></div><input id="scrub" type="range" min="0" max="100" step=".1" value="100" aria-label="Modellzeit einstellen"></div></div>
+      <div class="row"><strong><i class="swatch blue"></i>Wachstumsform <small>Γ</small></strong><div class="track" id="gamma-track"></div></div>
+      <div class="row"><strong><i class="swatch gold"></i>Übersättigung <small>u</small></strong><div class="track" id="u-track"></div></div>
+      <p class="gesture">Punkt ziehen: nach oben oder unten für den Wert, nach links oder rechts für die Zeit.</p>
+      <div class="inspector">
+        <label>Spur<select id="key-track"><option value="gamma">Wachstumsform</option><option value="u">Übersättigung</option></select></label>
+        <label>Zeit<input type="number" id="key-time" step=".1" min="0" max="100"></label>
+        <label>Wert<input type="number" id="key-value" step=".01"></label>
+        <label>Bis zum nächsten Punkt<select id="interpolation"><option value="linear">Linear</option><option value="hold">Halten</option></select></label>
+        <button id="add-key">+ Punkt am Abspielkopf</button><button id="delete-key">Punkt löschen</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

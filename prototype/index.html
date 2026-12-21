@@ -1,10 +1,41 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <title>Snowflakes Prototyp</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snowflakes – Phasenfeld-Prototyp</title>
+  <link rel="stylesheet" href="./src/ui/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
 </head>
-<body style="background:#0b0f14;color:#e8eef4;font:16px system-ui;padding:2rem">
-  <p>Prototyp folgt. Siehe <a href="../" style="color:#9fd3ff">Startseite</a>.</p>
+<body>
+  <div id="viewport"></div>
+  <aside id="panel">
+    <h1>Snowflakes</h1>
+    <p class="sub">3D-Phasenfeldmodell nach Demange et al. 2017</p>
+    <p><a style="color:#9cc4ff" href="./timeline.html">Wachstumstimeline mit Deckelsäule öffnen</a></p>
+    <p><a style="color:#9cc4ff" href="./timeline.html?view=weather">3D-Wetterdemo öffnen</a></p>
+    <div id="presets"></div>
+    <div id="controls"></div>
+    <div class="buttons">
+      <button id="btn-run">Pause</button>
+      <button id="btn-reset">Neu starten</button>
+    </div>
+    <div class="buttons">
+      <button id="btn-png">PNG</button>
+      <button id="btn-glb">GLB</button>
+      <button id="btn-link">Link kopieren</button>
+    </div>
+    <pre id="stats"></pre>
+    <p class="note">Modell: <a href="https://doi.org/10.1038/s41524-017-0015-1" target="_blank" rel="noopener">npj Comput. Mater. 3, 15 (2017)</a></p>
+  </aside>
+  <div id="error" hidden></div>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
