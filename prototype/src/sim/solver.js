@@ -159,7 +159,7 @@ fn faceFlux(c : vec3<i32>, axis : u32) -> f32 {
 }
 
 @compute @workgroup_size(4, 4, 4)
-fn step(@builtin(global_invocation_id) gid : vec3<u32>) {
+fn main(@builtin(global_invocation_id) gid : vec3<u32>) {
   if (gid.x >= P.nx || gid.y >= P.ny || gid.z >= P.nz) { return; }
   let c = vec3<i32>(gid);
   let i = id(c);
@@ -239,32 +239,87 @@ function withDefaults(params) {
   return p;
 }
 
+// Fehler beim Start mit Kennung, damit die Oberfläche passend reagieren kann:
+// 'no-webgpu' (Browser ohne WebGPU, z. B. iOS vor 26), 'no-adapter', 'device',
+// 'shader' (WGSL vom Browser abgelehnt).
+export class GpuError extends Error {
+  constructor(code, message) {
+    super(message);
+    this.code = code;
+  }
+}
+
+// Speicherbedarf pro Gitterzelle: 4 Zustandspuffer + 1 Staging-Puffer, je f32
+export const BYTES_PER_CELL = 5 * 4;
+
 export class PhaseFieldSolver {
-  static async create() {
-    if (!navigator.gpu) throw new Error('WebGPU wird von diesem Browser nicht unterstützt.');
-    const adapter = await navigator.gpu.requestAdapter();
-    if (!adapter) throw new Error('Kein WebGPU-Adapter gefunden.');
-    const device = await adapter.requestDevice({
-      requiredLimits: {
-        maxStorageBufferBindingSize: adapter.limits.maxStorageBufferBindingSize,
-        maxBufferSize: adapter.limits.maxBufferSize,
-      },
+  // onLost(info): GPU-Gerät verloren (Speicherdruck, Watchdog, Hintergrund-Tab).
+  // onError(error): unerwarteter Validierungs- oder Speicherfehler der GPU.
+  static async create({ onLost, onError } = {}) {
+    if (!navigator.gpu) throw new GpuError('no-webgpu', 'WebGPU wird von diesem Browser nicht unterstützt.');
+    let adapter;
+    try {
+      adapter = await navigator.gpu.requestAdapter();
+    } catch (e) {
+      throw new GpuError('no-adapter', `Kein WebGPU-Adapter verfügbar (${e.message}).`);
+    }
+    if (!adapter) throw new GpuError('no-adapter', 'Kein WebGPU-Adapter gefunden.');
+    let device;
+    try {
+      device = await adapter.requestDevice({
+        requiredLimits: {
+          maxStorageBufferBindingSize: adapter.limits.maxStorageBufferBindingSize,
+          maxBufferSize: adapter.limits.maxBufferSize,
+        },
+      });
+    } catch (e) {
+      throw new GpuError('device', `WebGPU-Gerät konnte nicht erstellt werden (${e.message}).`);
+    }
+    const solver = new PhaseFieldSolver(device);
+    device.lost.then((info) => {
+      solver.lost = true;
+      if (info.reason !== 'destroyed') onLost?.(info);
     });
-    return new PhaseFieldSolver(device);
+    device.addEventListener?.('uncapturederror', (ev) => onError?.(ev.error));
+    await solver.compile();
+    return solver;
   }
 
   constructor(device) {
     this.device = device;
-    const module = device.createShaderModule({ code: WGSL });
-    this.pipeline = device.createComputePipeline({
-      layout: 'auto',
-      compute: { module, entryPoint: 'step' },
-    });
     this.uniform = device.createBuffer({ size: 64, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
     this.table = device.createBuffer({ size: TABLE_N * 4, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST });
     this.steps = 0;
     this.readPending = false;
     this.busy = false;
+    this.lost = false;
+  }
+
+  // Shader asynchron übersetzen. Safari meldet WGSL-Fehler sonst nur in der
+  // Konsole, und die Seite bliebe ohne Hinweis leer.
+  async compile() {
+    const d = this.device;
+    const module = d.createShaderModule({ code: WGSL });
+    const info = await module.getCompilationInfo?.();
+    const errors = (info?.messages ?? []).filter((m) => m.type === 'error');
+    if (errors.length) {
+      const m = errors[0];
+      throw new GpuError('shader', `Shader abgelehnt (Zeile ${m.lineNum}: ${m.message}).`);
+    }
+    try {
+      this.pipeline = await d.createComputePipelineAsync({
+        layout: 'auto',
+        compute: { module, entryPoint: 'main' },
+      });
+    } catch (e) {
+      throw new GpuError('shader', `Compute-Pipeline abgelehnt (${e.message}).`);
+    }
+  }
+
+  // Größte Zellenzahl, die ein einzelner Puffer dieses Geräts fasst
+  get maxCells() {
+    const l = this.device.limits;
+    return Math.floor(Math.min(l.maxStorageBufferBindingSize, l.maxBufferSize) / 4);
   }
 
   // params: { nx, ny, nz, dx, gamma, u0, lsat, exy, ez, seedRadius, seedHalfHeight,

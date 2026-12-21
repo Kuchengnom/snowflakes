@@ -543,6 +543,8 @@
       if (element) new ResizeObserver(render).observe(element);
     });
   }
+  // Ohne WebGPU (z. B. iOS vor 26) direkt mit der schematischen Ansicht starten
+  if (modeSelect && !navigator.gpu && modeSelect.value === 'gpu') modeSelect.value = 'schematic';
   if (modeSelect) mode = modeSelect.value || 'gpu';
   loadPreset(presetId);
 })();
