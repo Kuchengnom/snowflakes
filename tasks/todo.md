@@ -187,3 +187,10 @@ Großer 3D-Lauf bis t=75: sechs Lappen, keine überzeugenden Seitenäste. Unglä
 ### Review
 
 Konzept und Referenzen in 89b5308, lokale Mint-Probe in 430bd4f und README in 06ab955 gesichert. Je drei Score- und Mint-Tests bestanden. Der verzweigte, gegen das Referenzmodell validierte 3D-Phasenfeldkristall bleibt offen.
+
+## Polsingularität und 3D-Spektralsolver weiter untersuchen
+
+- [x] Referenz-Regularisierung und bisherige Flussformel unabhängig prüfen.
+- [x] Eine mathematisch begründete Polbehandlung implementieren und gegen Ableitungen und CPU/GPU-Referenzen testen.
+- [ ] Wiederholbare Wachstumsversuche durchführen; echte 3D-Form, Randabstand und Zeitschritt-/Gitterempfindlichkeit mit der Referenz vergleichen.
+- [ ] Ergebnisse, Grenzen und Reproduktionsparameter dokumentieren und lokale Commits erstellen; nur validierte Formen als Demo-Preset ausweisen.

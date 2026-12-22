@@ -76,6 +76,14 @@ fn geometry(v:vec3<f32>) -> Geometry {
     let angular=vec3<f32>(-v.y,v.x,0.0)*rawT/r2;
     return Geometry(raw,b,rawC*dc+angular);
   }
+  if (p.polarMode==2u) {
+    let t=clamp((r2/p2)/p._pad2.x,0.0,1.0);
+    let w=t*t*(3.0-2.0*t);
+    let dw=-3.0*t*(1.0-t)/p._pad2.x;
+    let dc=vec3<f32>(-4.0*v.z*v.z*v.x,-4.0*v.z*v.z*v.y,4.0*v.z*r2)/(p2*p2);
+    let angular=vec3<f32>(-v.y,v.x,0.0)*(w*rawT/r2);
+    return Geometry(base+w*(raw-base),b,(p.ez+w*(rawC-p.ez)+dw*(raw-base))*dc+angular);
+  }
   let w=r2/p2;
   let a=base+w*(raw-base);
   let dC=p.ez+w*(rawC-p.ez)-0.5*(raw-base);
@@ -133,14 +141,14 @@ fn main(@builtin(global_invocation_id) gid:vec3<u32>) {
 
 export class SpectralSolver {
   constructor(device, options) {
-    const { dimensions, dx, dt, gamma, lsat, exy=.2, ez=.05, spectralFilter=false, polarRegularization='sin2' }=options ?? {};
+    const { dimensions, dx, dt, gamma, lsat, exy=.2, ez=.05, spectralFilter=false, polarRegularization='sin2', polarCap=.0625 }=options ?? {};
     if (!Array.isArray(dimensions) || dimensions.length!==3 ||
         dimensions.some(n=>!Number.isInteger(n)||n<4||n>512||(n&(n-1))!==0))
       throw new RangeError('Dimensions must be powers of two from 4 to 512 in x,y,z order.');
     if (![dx,dt,gamma].every(v=>Number.isFinite(v)&&v>0) ||
         !Number.isFinite(lsat)||lsat<0||!Number.isFinite(exy)||exy<0||
         !Number.isFinite(ez)||typeof spectralFilter!=='boolean'||
-        !['sin2','none'].includes(polarRegularization))
+        !['sin2','none','cap'].includes(polarRegularization) || !Number.isFinite(polarCap) || polarCap<=0 || polarCap>1)
       throw new RangeError('Invalid spectral solver parameters.');
     this.device=device;
     this.dimensions=[...dimensions];
@@ -167,11 +175,11 @@ export class SpectralSolver {
     for(let axis=0;axis<3;axis++) {
       const buf=new ArrayBuffer(64+65*16), ui=new Uint32Array(buf), fl=new Float32Array(buf);
       ui.set([...dimensions,axis]); fl.set([dx,dt,gamma,lsat,exy,ez],4);
-      ui[10]=this.groupsX; ui[11]=polarRegularization==='none'?1:0; fl.set(table,16);
+      ui[10]=this.groupsX; ui[11]=polarRegularization==='none'?1:polarRegularization==='cap'?2:0; fl[12]=polarCap; fl.set(table,16);
       const u=device.createBuffer({size:buf.byteLength,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
       device.queue.writeBuffer(u,0,buf); this.uniforms.push(u);
     }
-    this.options={dimensions:[...dimensions],dx,dt,gamma,lsat,exy,ez,spectralFilter,polarRegularization};
+    this.options={dimensions:[...dimensions],dx,dt,gamma,lsat,exy,ez,spectralFilter,polarRegularization,polarCap};
     this.kernels={};
     for (const [name,[bindings,body]] of Object.entries(KERNELS)) {
       const module=device.createShaderModule({code:kernelCode(bindings,body)});

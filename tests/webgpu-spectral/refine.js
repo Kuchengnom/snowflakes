@@ -6,9 +6,11 @@ const $=id=>document.getElementById(id);
 $('run').onclick=async()=>{
   const steps=$('steps').value.split(',').map(Number);
   const times=$('times').value.split(',').map(Number);
+  const polarCap=Number($('cap').value);
   if(steps.length!==2 || steps.some(v=>!Number.isFinite(v)||v<=0) ||
     !times.length || times.some((t,i)=>!Number.isFinite(t)||t<=0 || (i>0&&t<=times[i-1]) ||
-      steps.some(dt=>Math.abs(Math.round(t/dt)*dt-t)>1e-8))) {
+      steps.some(dt=>Math.abs(Math.round(t/dt)*dt-t)>1e-8)) ||
+    !Number.isFinite(polarCap) || polarCap<=0 || polarCap>1) {
     $('status').textContent='Enter two positive timesteps and increasing checkpoint multiples.'; return;
   }
   $('run').disabled=true; $('result').textContent='';
@@ -18,7 +20,7 @@ $('run').onclick=async()=>{
     if(!adapter) throw new Error('WebGPU unavailable');
     device=await adapter.requestDevice();
     const p={nx:64,ny:64,nz:32,dx:.8,gamma:.5,lsat:1.6,u0:.8,exy:.2,ez:.05,
-      seedRadius:8,seedHalfHeight:1,spectralFilter:true,polarRegularization:'none'};
+      seedRadius:8,seedHalfHeight:1,spectralFilter:true,polarRegularization:$('polar').value,polarCap};
     const records=[], snapshots={};
     for(const [run,dt] of steps.entries()) {
       const solver=new SpectralSolver(device,{...p,dimensions:[p.nx,p.ny,p.nz],dt});

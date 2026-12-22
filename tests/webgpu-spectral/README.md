@@ -46,6 +46,16 @@ CPU/GPU comparisons passed 2e-5, but after 100 steps three of eight configuratio
 exceeded the 1e-4 maximum-error tolerance. The largest observed phase difference
 was 0.003991. These results are printed as diagnostics, not passing checks.
 
+`polarRegularization: 'cap', polarCap: 0.0625` selects an experimental
+smooth polar cap. For s=(p_x²+p_y²)/|p|², it multiplies the horizontal
+anisotropy by smoothstep(s/polarCap); the weight is exactly one outside the
+cap. This removes its directional discontinuity at the axis while leaving
+the existing horizontal regularization unchanged outside the cap. The
+threshold is sin² of the cap's angular radius (0.0625 is about 14.5°).
+This changes the model inside the cap, and its stability and morphology must
+be evaluated independently; the published supplementary regularization has
+not been established as equivalent.
+
 ## Limits
 
 These comparisons check implementation consistency over short, small-grid
@@ -100,7 +110,7 @@ changed at 64 and 44 voxels respectively. Both fields remained finite and no
 ice touched a grid face. These are temporal checks at a single spacing; they
 are not convergence or reference validation of late-time branching.
 
-`refine.html` repeats the unregularized, filtered timestep comparison on a
+`refine.html` repeats a filtered timestep comparison on a
 64×64×32 grid. The defaults run dt=0.0005 and 0.00025 through t=5 and can
 take several minutes. Results include finite-field and face-contact checks
 and differences of both full 3D fields; copy the displayed JSON to save them.

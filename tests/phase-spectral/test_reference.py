@@ -4,6 +4,32 @@ from reference import Spectral, anis_and_gradient, phase_cpu
 from fast import FastSpectral
 
 class SpectralChecks(unittest.TestCase):
+    def test_polar_cap_gradient_and_equivalence(self):
+        rng = np.random.default_rng(42)
+        p = [rng.normal(size=4096) for _ in range(3)]
+        table = phase_cpu.boundaries(.2, .05)
+        cap = .0625
+        a, grad = anis_and_gradient(p, .2, .05, table, polar_cap=cap)
+        raw, raw_grad = anis_and_gradient(p, .2, .05, table, polar_taper=False)
+        s = (p[0]**2+p[1]**2)/sum(v*v for v in p)
+        np.testing.assert_allclose(a[s >= cap], raw[s >= cap], atol=1e-14)
+        for axis in range(3):
+            np.testing.assert_allclose(grad[axis][s >= cap], raw_grad[axis][s >= cap], atol=1e-13)
+            plus, minus = [v.copy() for v in p], [v.copy() for v in p]
+            h = 1e-6
+            plus[axis] += h
+            minus[axis] -= h
+            fd = (anis_and_gradient(plus,.2,.05,table,polar_cap=cap)[0] -
+                  anis_and_gradient(minus,.2,.05,table,polar_cap=cap)[0])/(2*h)
+            np.testing.assert_allclose(grad[axis], fd, atol=1e-5, rtol=3e-5)
+
+    def test_polar_cap_has_unique_limit(self):
+        radius = np.array([1e-2, 1e-3, 1e-4])
+        p = [radius*np.cos(.17), radius*np.sin(.17), np.ones_like(radius)]
+        a, grad = anis_and_gradient(p,.2,.05,phase_cpu.boundaries(.2,.05),polar_cap=.0625)
+        self.assertLess(abs(a[-1]-1.05), 1e-8)
+        self.assertLess(np.linalg.norm([v[-1] for v in grad]), 1e-3)
+
     def test_angular_gradient_against_finite_differences(self):
         # This checks the derivative of the evaluated energy independently of
         # the other implementation, including regularized orientation sectors.

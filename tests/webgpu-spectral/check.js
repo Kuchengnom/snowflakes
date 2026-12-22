@@ -79,6 +79,7 @@ async function run() {
     mustThrow(()=>new SpectralSolver(device,{...valid,dt:0}),'zero dt');
     mustThrow(()=>new SpectralSolver(device,{...valid,gamma:NaN}),'NaN gamma');
     mustThrow(()=>new SpectralSolver(device,{...valid,polarRegularization:'unknown'}),'unknown polar treatment');
+    mustThrow(()=>new SpectralSolver(device,{...valid,polarRegularization:'cap',polarCap:0}),'zero polar cap');
     const invalid=new SpectralSolver(device,valid);
     invalid.dispose();
     mustThrow(()=>invalid.encode(null),'disposed solver');

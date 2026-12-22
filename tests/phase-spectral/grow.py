@@ -57,11 +57,14 @@ def main():
     parser.add_argument('--times', type=float, nargs='+', default=[5, 10, 25, 50])
     parser.add_argument('--filter', action='store_true', help='apply experimental 2/3 spectral truncation')
     parser.add_argument('--no-polar-taper', action='store_true', help='use untapered azimuth, singular at the poles')
+    parser.add_argument('--polar-cap', type=float, help='experimental smooth cap width in sin²(angle), in (0, 1]')
     parser.add_argument('--fast', action='store_true', help='use the tested real-FFT implementation')
     parser.add_argument('--output-dir', type=Path, required=True)
     args = parser.parse_args()
     if args.dx <= 0 or args.dt <= 0 or not args.times or any(t <= 0 for t in args.times):
         parser.error('dx, dt and checkpoint times must be positive')
+    if args.polar_cap is not None and (not 0 < args.polar_cap <= 1 or args.no_polar_taper):
+        parser.error('polar-cap must be in (0, 1] and cannot be combined with --no-polar-taper')
     steps = [round(t/args.dt) for t in args.times]
     if any(abs(step*args.dt-t) > 1e-8 for step, t in zip(steps, args.times)) or steps != sorted(set(steps)):
         parser.error('checkpoint times must be increasing multiples of dt')
@@ -69,7 +72,7 @@ def main():
     solver = FastSpectral if args.fast else Spectral
     sim = solver((args.nz,args.ny,args.nx),args.dx,args.gamma,args.dt,args.lsat,args.u0,
                    args.exy,args.ez,args.seed_radius,args.seed_half_height,args.filter,
-                   polar_taper=not args.no_polar_taper)
+                   polar_taper=not args.no_polar_taper, polar_cap=args.polar_cap)
     settings = vars(args).copy()
     settings['output_dir'] = str(settings['output_dir'])
     records = []

@@ -51,3 +51,9 @@ convention; its flux diverges on approach to that axis. This option is not a
 validated or necessarily stable representation of the published model. The
 corresponding 100-step GPU/CPU comparisons currently exceed the existing
 tolerance in several cases; see `tests/webgpu-spectral/README.md`.
+
+`--polar-cap 0.0625` selects the experimental smooth cap in CPU growth runs;
+it is unchanged from the untapered angular energy outside that polar region.
+It is a modified model, not a reconstruction of the reference supplement.
+`polar_precision.py` compares sensitivity to rounding the initial fields once
+to float32 before evolving them in float64, for all three polar treatments.

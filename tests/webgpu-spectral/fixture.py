@@ -16,10 +16,10 @@ def values(a):
 
 cases = []
 for shape in ((4, 8, 8), (4, 8, 16)):
-    for filtered, polar in ((False, 'sin2'), (True, 'sin2'), (False, 'none'), (True, 'none')):
+    for filtered, polar in ((False, 'sin2'), (True, 'sin2'), (False, 'none'), (True, 'none'), (False, 'cap'), (True, 'cap')):
         s = module.Spectral(shape, .8, .5, .0005, 1.6, .8,
                             seed_radius=1.5, seed_half_height=.5, spectral_filter=filtered,
-                            polar_taper=polar == 'sin2')
+                            polar_taper=polar == 'sin2', polar_cap=.0625 if polar == 'cap' else None)
         if polar == 'none':
             # A symmetric seed has many exactly axial gradients. Its
             # singular azimuth is ill-conditioned under float32 FFT noise.

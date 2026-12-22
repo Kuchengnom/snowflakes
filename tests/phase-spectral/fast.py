@@ -37,7 +37,7 @@ class FastSpectral(Spectral):
             f, u = self.inv(fh), self.inv(uh)
         p = [self.inv(1j*wave*fh) for wave in k]
         p2 = sum(component*component for component in p)
-        a, derivatives = anis_and_gradient(p, self.exy, self.ez, self.table, self.polar_taper)
+        a, derivatives = anis_and_gradient(p, self.exy, self.ez, self.table, self.polar_taper, self.polar_cap)
         b = np.where(p2 > 1e-10,
                      np.sqrt((p[0]**2+p[1]**2+gamma**2*p[2]**2)/np.maximum(p2, 1e-30)), 1)
 
