@@ -57,3 +57,16 @@ Periodic wrapping is available to experiments via `boundaryMode: 'periodic'`; it
 The local periodic fern run with the experimental taper reached t=100 without face contact but produced a broad plate with two pronounced horizontal tips and shorter remaining directions, rather than the developed six-arm reference shape. At t=150 one positive-phase voxel touched a grid face; the run stopped. Its [measurements and assumptions](../tests/phase-reference/results/README.md) are recorded separately. A three-level combined dx/dt comparison at t=1 showed decreasing phase RMS differences, but the largest local discrepancy stayed around 0.24–0.27; it does not validate later morphology.
 
 A small CPU pseudo-spectral split has been started in `tests/phase-spectral/` as a research prototype. It is not the authors' unpublished splitting: it uses the sin² taper, a constant implicit Laplacian split and real-valued Fourier derivatives without de-aliasing. It passes a Fourier derivative test, a linear vapor-mode test and short-time dt refinement. It has not been tested for nonlinear growth at the reference scale or connected to the studio. It should not be used as evidence of a validated dendrite.
+
+## Spectral polar investigation (22 December, continued)
+
+The experimental CPU and WebGPU spectral solvers now offer a smooth polar cap
+as well as the earlier sin² and untapered modes. The cap matches the existing
+angular energy outside its chosen polar region, but it is a model modification,
+not a verified implementation of the paper's supplementary method. Short
+CPU/GPU consistency and seed-precision checks improved, while the actual phase
+flux still has sampled negative principal stiffness outside the cap. The
+horizontal missing-orientation treatment does not by itself guarantee
+ellipticity for this flux. See [the lab note](../log/2026-12-22-polsingularitaet.md)
+and [the stiffness diagnostic](../tests/phase-spectral/stiffness-scan.md) for
+methods and limits. A branched, reference-validated 3D demo remains open.
