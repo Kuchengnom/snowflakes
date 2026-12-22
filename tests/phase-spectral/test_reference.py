@@ -100,6 +100,20 @@ class SpectralChecks(unittest.TestCase):
         flux = sum(v*v for v in p)*a*np.sqrt(sum(v*v for v in gradient))
         self.assertTrue(np.all(flux[1:] > 9*flux[:-1]))
 
+    def test_horizontal_regularization_does_not_make_flux_elliptic(self):
+        # At the center of the convexified horizontal sector, A_theta=0
+        # and A+A_theta_theta=0. The Eq. 1 flux has an extra 1/2 on its
+        # radial term, so its transverse derivative is approximately -A²/2.
+        table = phase_cpu.boundaries(.2, .05)
+        def flux(v):
+            a, gradient = anis_and_gradient([np.array(x) for x in v], .2, .05, table)
+            return .5*a*a*v + (v@v)*a*np.array(gradient), a
+        p = np.array([1., 0., 0.]); tangent = np.array([0., 1., 0.]); h=1e-5
+        plus, _ = flux(p+h*tangent); minus, _ = flux(p-h*tangent)
+        _, a = flux(p)
+        transverse = tangent@((plus-minus)/(2*h))
+        self.assertAlmostEqual(transverse, -.5*a*a, delta=1e-6)
+
     def test_combined_angular_gradient_matches_scalar_reference(self):
         rng=np.random.default_rng(42)
         p=[rng.normal(size=(8, 8, 8)) for _ in range(3)]

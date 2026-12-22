@@ -47,7 +47,7 @@ exceeded the 1e-4 maximum-error tolerance. The largest observed phase difference
 was 0.003991. These results are printed as diagnostics, not passing checks.
 
 `polarRegularization: 'cap', polarCap: 0.0625` selects an experimental
-smooth polar cap. For s=(p_x²+p_y²)/|p|², it multiplies the horizontal
+continuously differentiable polar cap. For s=(p_x²+p_y²)/|p|², it multiplies the horizontal
 anisotropy by smoothstep(s/polarCap); the weight is exactly one outside the
 cap. This removes its directional discontinuity at the axis while leaving
 the existing horizontal regularization unchanged outside the cap. The
