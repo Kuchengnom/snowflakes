@@ -8,7 +8,7 @@ const COMMON = /* wgsl */ `
 struct Params {
   nx:u32, ny:u32, nz:u32, axis:u32,
   dx:f32, dt:f32, gamma:f32, lsat:f32,
-  exy:f32, ez:f32, groupsX:u32, _pad:u32,
+  exy:f32, ez:f32, groupsX:u32, polarMode:u32,
   _pad2:vec4<f32>, table:array<vec4<f32>,65>,
 };
 @group(0) @binding(0) var<uniform> p:Params;
@@ -69,6 +69,13 @@ fn geometry(v:vec3<f32>) -> Geometry {
     rawC=p.ez*cos(folded)/cos(tm);
     rawT=-h*sin(folded);
   }
+  // Untapered azimuth is undefined at the poles. The branch above assigns
+  // the axial value and zero derivative there as a numerical convention.
+  if (p.polarMode==1u) {
+    let dc=vec3<f32>(-4.0*v.z*v.z*v.x,-4.0*v.z*v.z*v.y,4.0*v.z*r2)/(p2*p2);
+    let angular=vec3<f32>(-v.y,v.x,0.0)*rawT/r2;
+    return Geometry(raw,b,rawC*dc+angular);
+  }
   let w=r2/p2;
   let a=base+w*(raw-base);
   let dC=p.ez+w*(rawC-p.ez)-0.5*(raw-base);
@@ -126,13 +133,14 @@ fn main(@builtin(global_invocation_id) gid:vec3<u32>) {
 
 export class SpectralSolver {
   constructor(device, options) {
-    const { dimensions, dx, dt, gamma, lsat, exy=.2, ez=.05, spectralFilter=false }=options ?? {};
+    const { dimensions, dx, dt, gamma, lsat, exy=.2, ez=.05, spectralFilter=false, polarRegularization='sin2' }=options ?? {};
     if (!Array.isArray(dimensions) || dimensions.length!==3 ||
         dimensions.some(n=>!Number.isInteger(n)||n<4||n>512||(n&(n-1))!==0))
       throw new RangeError('Dimensions must be powers of two from 4 to 512 in x,y,z order.');
     if (![dx,dt,gamma].every(v=>Number.isFinite(v)&&v>0) ||
         !Number.isFinite(lsat)||lsat<0||!Number.isFinite(exy)||exy<0||
-        !Number.isFinite(ez)||typeof spectralFilter!=='boolean')
+        !Number.isFinite(ez)||typeof spectralFilter!=='boolean'||
+        !['sin2','none'].includes(polarRegularization))
       throw new RangeError('Invalid spectral solver parameters.');
     this.device=device;
     this.dimensions=[...dimensions];
@@ -159,11 +167,11 @@ export class SpectralSolver {
     for(let axis=0;axis<3;axis++) {
       const buf=new ArrayBuffer(64+65*16), ui=new Uint32Array(buf), fl=new Float32Array(buf);
       ui.set([...dimensions,axis]); fl.set([dx,dt,gamma,lsat,exy,ez],4);
-      ui[10]=this.groupsX; fl.set(table,16);
+      ui[10]=this.groupsX; ui[11]=polarRegularization==='none'?1:0; fl.set(table,16);
       const u=device.createBuffer({size:buf.byteLength,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
       device.queue.writeBuffer(u,0,buf); this.uniforms.push(u);
     }
-    this.options={dimensions:[...dimensions],dx,dt,gamma,lsat,exy,ez,spectralFilter};
+    this.options={dimensions:[...dimensions],dx,dt,gamma,lsat,exy,ez,spectralFilter,polarRegularization};
     this.kernels={};
     for (const [name,[bindings,body]] of Object.entries(KERNELS)) {
       const module=device.createShaderModule({code:kernelCode(bindings,body)});

@@ -4,6 +4,76 @@ from reference import Spectral, anis_and_gradient, phase_cpu
 from fast import FastSpectral
 
 class SpectralChecks(unittest.TestCase):
+    def test_angular_gradient_against_finite_differences(self):
+        # This checks the derivative of the evaluated energy independently of
+        # the other implementation, including regularized orientation sectors.
+        rng = np.random.default_rng(20261222)
+        p = [rng.normal(size=4096) for _ in range(3)]
+        table = phase_cpu.boundaries(.2, .05)
+        _, gradient = anis_and_gradient(p, .2, .05, table)
+        h = 1e-6
+        for axis in range(3):
+            plus = [component.copy() for component in p]
+            minus = [component.copy() for component in p]
+            plus[axis] += h
+            minus[axis] -= h
+            finite_difference = (anis_and_gradient(plus, .2, .05, table)[0] -
+                                 anis_and_gradient(minus, .2, .05, table)[0]) / (2*h)
+            np.testing.assert_allclose(gradient[axis], finite_difference,
+                                       atol=5e-6, rtol=2e-5)
+
+    def test_untapered_horizontal_anisotropy(self):
+        # Independent closed form outside the convexification sector.
+        rng = np.random.default_rng(20261222)
+        p = [rng.normal(size=1024) for _ in range(3)]
+        exy, ez = .01, .05
+        table = phase_cpu.boundaries(exy, ez)
+        a, grad = anis_and_gradient(p, exy, ez, table, polar_taper=False)
+        x, y, z = p
+        r2, p2 = x*x+y*y, x*x+y*y+z*z
+        theta = np.arctan2(y, x)
+        expected = 1+ez*(z*z-r2)/p2+exy*np.cos(6*theta)
+        np.testing.assert_allclose(a, expected, atol=1e-14)
+        h = 1e-6
+        for axis in range(3):
+            plus, minus = [v.copy() for v in p], [v.copy() for v in p]
+            plus[axis] += h
+            minus[axis] -= h
+            def energy(v):
+                xx, yy, zz = v
+                return 1+ez*(zz*zz-xx*xx-yy*yy)/(xx*xx+yy*yy+zz*zz)+exy*np.cos(6*np.arctan2(yy, xx))
+            np.testing.assert_allclose(grad[axis], (energy(plus)-energy(minus))/(2*h),
+                                       atol=5e-6, rtol=2e-5)
+
+    def test_untapered_convexified_gradient_and_fast_solver(self):
+        rng = np.random.default_rng(23)
+        p = [rng.normal(size=2048) for _ in range(3)]
+        table = phase_cpu.boundaries(.2, .05)
+        _, grad = anis_and_gradient(p, .2, .05, table, polar_taper=False)
+        h = 1e-6
+        for axis in range(3):
+            plus, minus = [v.copy() for v in p], [v.copy() for v in p]
+            plus[axis] += h
+            minus[axis] -= h
+            diff = (anis_and_gradient(plus, .2, .05, table, False)[0] -
+                    anis_and_gradient(minus, .2, .05, table, False)[0])/(2*h)
+            np.testing.assert_allclose(grad[axis], diff, atol=5e-6, rtol=2e-5)
+        a = Spectral((8, 12, 16), .8, .5, .005, 1.6, .8, polar_taper=False)
+        b = FastSpectral((8, 12, 16), .8, .5, .005, 1.6, .8, polar_taper=False)
+        for _ in range(10): a.step(); b.step()
+        np.testing.assert_allclose(a.f, b.f, atol=2e-12)
+        np.testing.assert_allclose(a.u, b.u, atol=2e-12)
+
+    def test_untapered_flux_is_singular_near_pole(self):
+        # The limit depends on azimuth; this is a documented limitation,
+        # not a convergence or correctness test for the published model.
+        radius = np.array([1e-2, 1e-3, 1e-4])
+        p = [radius*np.cos(.17), radius*np.sin(.17), np.ones_like(radius)]
+        table = phase_cpu.boundaries(.2, .05)
+        a, gradient = anis_and_gradient(p, .2, .05, table, polar_taper=False)
+        flux = sum(v*v for v in p)*a*np.sqrt(sum(v*v for v in gradient))
+        self.assertTrue(np.all(flux[1:] > 9*flux[:-1]))
+
     def test_combined_angular_gradient_matches_scalar_reference(self):
         rng=np.random.default_rng(42)
         p=[rng.normal(size=(8, 8, 8)) for _ in range(3)]
@@ -22,6 +92,20 @@ class SpectralChecks(unittest.TestCase):
         k=2*np.pi/(s.n*s.dx)
         field=np.broadcast_to(np.cos(k*x)[None,None,:],(s.n,s.n,s.n))
         np.testing.assert_allclose(s.diff(field,s.k[0]),np.broadcast_to((-k*np.sin(k*x))[None,None,:],field.shape),atol=1e-12)
+
+    def test_isotropic_phase_matches_analytic_rhs(self):
+        # A smooth mode has an independently known continuum RHS; the
+        # remaining discrepancy is the first-order time discretization.
+        s = Spectral(16, .8, 1, 1e-5, 0, 0, exy=0, ez=0)
+        x = np.arange(16)*s.dx
+        k = 2*np.pi/(16*s.dx)
+        mode = np.broadcast_to(np.cos(k*x)[None,None,:], s.shape)
+        s.f = (.2 + .1*mode).copy()
+        s.u.fill(0)
+        initial = s.f.copy()
+        rhs = -.05*k*k*mode + initial - initial**3
+        s.step()
+        np.testing.assert_allclose((s.f-initial)/s.dt, rhs, atol=2e-6)
 
     def test_linear_vapour_mode(self):
         s=Spectral(16,.8,.5,.005,1.6,.8)

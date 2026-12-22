@@ -56,6 +56,7 @@ def main():
     parser.add_argument('--seed-half-height', type=float, default=1)
     parser.add_argument('--times', type=float, nargs='+', default=[5, 10, 25, 50])
     parser.add_argument('--filter', action='store_true', help='apply experimental 2/3 spectral truncation')
+    parser.add_argument('--no-polar-taper', action='store_true', help='use untapered azimuth, singular at the poles')
     parser.add_argument('--fast', action='store_true', help='use the tested real-FFT implementation')
     parser.add_argument('--output-dir', type=Path, required=True)
     args = parser.parse_args()
@@ -67,7 +68,8 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=True)
     solver = FastSpectral if args.fast else Spectral
     sim = solver((args.nz,args.ny,args.nx),args.dx,args.gamma,args.dt,args.lsat,args.u0,
-                   args.exy,args.ez,args.seed_radius,args.seed_half_height,args.filter)
+                   args.exy,args.ez,args.seed_radius,args.seed_half_height,args.filter,
+                   polar_taper=not args.no_polar_taper)
     settings = vars(args).copy()
     settings['output_dir'] = str(settings['output_dir'])
     records = []

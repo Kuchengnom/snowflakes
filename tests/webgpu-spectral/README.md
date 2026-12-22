@@ -4,7 +4,9 @@ Serve the repository root with `python3 -m http.server 8734 --bind 127.0.0.1`
 and open `http://127.0.0.1:8734/tests/webgpu-spectral/` in a WebGPU browser.
 The page compares both fields against the float64 SciPy implementation in
 `tests/phase-spectral/reference.py` after 1 and 100 steps, with and without
-the optional two-thirds spectral mask. The fixture includes two rectangular
+the optional two-thirds spectral mask. For the unregularized polar option,
+the 100-step differences are diagnostics, not passing tolerance checks: CPU/GPU
+agreement has not been established over that interval. The fixture includes two rectangular
 grids. Regenerate it with `python3 tests/webgpu-spectral/fixture.py`
 (NumPy and SciPy required). Initial inputs are rounded to float32 before
 the CPU calculation. The tests also check an analytical periodic vapour
@@ -34,6 +36,15 @@ wave number. The optional mask is applied to input and output spectra.
 It reduces aliasing of some products, without fully de-aliasing the
 non-polynomial angular terms. The sin² polar taper and constant-Laplacian
 split are experimental choices inherited from the CPU prototype.
+
+`polarRegularization: 'none'` turns off the sin² taper for exploratory
+comparison. The horizontal azimuth is undefined at the poles; at the numerical
+axis the implementation uses a base value and zero derivative as a convention.
+This is singular and not a validated reproduction of the paper's regularization.
+With deterministic asymmetric float32 inputs and dt 0.0005, all one-step
+CPU/GPU comparisons passed 2e-5, but after 100 steps three of eight configurations
+exceeded the 1e-4 maximum-error tolerance. The largest observed phase difference
+was 0.003991. These results are printed as diagnostics, not passing checks.
 
 ## Limits
 
@@ -88,6 +99,13 @@ phase differences decreased from 0.222 to 0.0855. The positive-phase masks
 changed at 64 and 44 voxels respectively. Both fields remained finite and no
 ice touched a grid face. These are temporal checks at a single spacing; they
 are not convergence or reference validation of late-time branching.
+
+`refine.html` repeats the unregularized, filtered timestep comparison on a
+64×64×32 grid. The defaults run dt=0.0005 and 0.00025 through t=5 and can
+take several minutes. Results include finite-field and face-contact checks
+and differences of both full 3D fields; copy the displayed JSON to save them.
+The recorded result is `results/untapered-timestep-screen.json`. This screen
+does not establish convergence or validate the polar treatment.
 
 To regenerate the CPU fixture and detect stale data, run
 `python3 tests/webgpu-spectral/fixture.py` or add `--check` respectively.

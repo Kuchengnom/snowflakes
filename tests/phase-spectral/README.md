@@ -37,3 +37,17 @@ Use `--fast` for an equivalent real-FFT implementation that accumulates flux
 divergences in frequency space. Full complex and real FFT variants are checked
 against each other for 100 steps on a small rectangular grid with filtering both
 on and off. This is a consistency check, not a morphology validation.
+
+The angular-gradient test compares the tapered energy's derivative against
+centered finite differences at 4,096 deterministic random gradient directions.
+A separate isotropic smooth-mode check compares the phase update to its
+analytic continuum right-hand side at a small timestep. These checks cover the
+implemented modified model; they do not validate its polar taper or morphology
+against the Demange reference.
+
+For controlled experiments, `--no-polar-taper` selects the untapered azimuth.
+It is undefined on the polar axis, where the code assigns a numerical
+convention; its flux diverges on approach to that axis. This option is not a
+validated or necessarily stable representation of the published model. The
+corresponding 100-step GPU/CPU comparisons currently exceed the existing
+tolerance in several cases; see `tests/webgpu-spectral/README.md`.

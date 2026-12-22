@@ -15,8 +15,8 @@ anis = phase_cpu.anis
 anis_derivative = phase_cpu.anis_derivative
 
 
-def anis_and_gradient(p, exy, ez, table):
-    """Evaluate the tapered angular function and its gradient together."""
+def anis_and_gradient(p, exy, ez, table, polar_taper=True):
+    """Evaluate the selected angular function and its gradient together."""
     x, y, z = p
     r2 = x*x + y*y
     p2 = r2 + z*z
@@ -33,12 +33,17 @@ def anis_and_gradient(p, exy, ez, table):
         base + exy*np.cos(6*theta))
     raw = np.where(r2 <= 1e-12, base, raw)
     w = r2 / safe
+    if not polar_taper:
+        # Horizontal azimuth is undefined at the pole. The exact axis is
+        # assigned the base value, while nearby directional limits differ.
+        w = np.where(r2 > 1e-12, 1., 0.)
     a = np.where(p2 < 1e-12, 1, base + w*(raw-base))
     raw_c = np.where(sector, ez*np.cos(folded)/np.cos(tm), ez)
     raw_theta = np.where(sector, -b*np.sin(folded), -6*exy*np.sin(6*theta))
-    d_c = ez + w*(raw_c-ez) - .5*(raw-base)
+    d_c = ez + w*(raw_c-ez) - (.5*(raw-base) if polar_taper else 0)
     dc = [-4*z*z*x/(safe*safe), -4*z*z*y/(safe*safe), 4*z*r2/(safe*safe)]
-    angular = [-y*raw_theta/safe, x*raw_theta/safe, np.zeros_like(z)]
+    angular_scale = 1/safe if polar_taper else 1/np.maximum(r2, 1e-30)
+    angular = [-y*raw_theta*angular_scale, x*raw_theta*angular_scale, np.zeros_like(z)]
     valid = (p2 >= 1e-12) & (r2 >= 1e-12)
     gradient = [np.where(valid, d_c*dc[i] + angular[i], 0) for i in range(3)]
     return a, gradient
@@ -46,13 +51,14 @@ def anis_and_gradient(p, exy, ez, table):
 
 class Spectral:
     def __init__(self, n, dx, gamma, dt, lsat, u0, exy=.2, ez=.05,
-                 seed_radius=3, seed_half_height=1, spectral_filter=False):
+                 seed_radius=3, seed_half_height=1, spectral_filter=False, polar_taper=True):
         # Shapes are given in NumPy axis order (z, y, x), in cells.
         shape = (n, n, n) if isinstance(n, int) else tuple(n)
         if len(shape) != 3 or any(size < 4 or size % 2 for size in shape):
             raise ValueError('each grid dimension must be an even integer >= 4')
         self.shape = shape
         self.spectral_filter = spectral_filter
+        self.polar_taper = polar_taper
         self.n = n if isinstance(n, int) else None
         self.dx, self.gamma, self.dt = dx, gamma, dt
         self.lsat, self.exy, self.ez = lsat, exy, ez
@@ -94,7 +100,7 @@ class Spectral:
             f, u = ifftn(fh).real, ifftn(uh).real
         p = [ifftn(1j * wave * fh).real for wave in k]
         p2 = sum(component * component for component in p)
-        a, derivatives = anis_and_gradient(p, self.exy, self.ez, self.table)
+        a, derivatives = anis_and_gradient(p, self.exy, self.ez, self.table, self.polar_taper)
         b = np.where(
             p2 > 1e-10,
             np.sqrt((p[0]**2 + p[1]**2 + gamma**2 * p[2]**2) / np.maximum(p2, 1e-30)),

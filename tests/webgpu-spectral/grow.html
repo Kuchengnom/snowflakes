@@ -4,7 +4,7 @@
 <script type="importmap">{"imports":{"three":"../../prototype/vendor/three/three.module.js","three/addons/":"../../prototype/vendor/three/addons/"}}</script>
 <style>body{font:15px system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;background:#111b29;color:#e5eff9}fieldset{display:flex;flex-wrap:wrap;gap:12px;border:1px solid #53677d}label{display:grid;gap:4px}input{width:7em;padding:5px}button{padding:8px;margin:8px 0}#stage{height:400px;position:relative;background:#0b1020}#stage canvas{width:100%;height:100%;display:block}pre{white-space:pre-wrap}</style>
 <h1>Experimental 3D spectral growth</h1>
-<p>This is a research view, not a validated reproduction of Demange et al. It uses a sin² polar taper, an approximate spectral split and a smooth seed of assumed height. Compare timesteps, resolution and boundary effects before drawing conclusions.</p>
+<p>This is a research view, not a validated reproduction of Demange et al. It uses an approximate spectral split and a smooth seed of assumed height. The sin² taper modifies the model; the untapered angle is singular at the poles. Compare timesteps, resolution and boundary effects before drawing conclusions.</p>
 <fieldset><legend>Run parameters</legend>
 <label>Grid x <input id="nx" type="number" value="128"></label><label>Grid y <input id="ny" type="number" value="128"></label><label>Grid z <input id="nz" type="number" value="64"></label>
 <label>Spacing <input id="dx" type="number" step="any" value="0.8"></label><label>Time step <input id="dt" type="number" step="any" value="0.0125"></label>
@@ -12,6 +12,7 @@
 <label>u₀ <input id="u0" type="number" step="any" value="0.8"></label><label>Lsat <input id="lsat" type="number" step="any" value="1.6"></label>
 <label>εxy <input id="exy" type="number" step="any" value="0.2"></label><label>εz <input id="ez" type="number" step="any" value="0.05"></label>
 <label>Seed radius <input id="seedRadius" type="number" value="8"></label><label>Seed half-height <input id="seedHalfHeight" type="number" value="1"></label>
+<label>Polar treatment <select id="polarRegularization"><option value="sin2">sin² taper (modified model)</option><option value="none">Untapered (singular at poles)</option></select></label>
 <label><span>2/3 spectral truncation</span><input id="filter" type="checkbox" checked></label>
 </fieldset>
 <button id="run">Start new run</button><button id="stop" disabled>Stop</button><button id="save" disabled>Download metrics</button>

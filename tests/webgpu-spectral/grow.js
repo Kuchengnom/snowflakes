@@ -19,6 +19,7 @@ $('run').onclick=async()=>{
     status.textContent='Invalid settings or checkpoints.'; return;
   }
   p.spectralFilter=$('filter').checked;
+  p.polarRegularization=$('polarRegularization').value;
   const dims=[p.nx,p.ny,p.nz];
   if(dims.some(n=>!Number.isInteger(n)||n<4||n>512||(n&(n-1))!==0)) {status.textContent='Grid dimensions must be powers of two from 4 to 512.';return;}
   running=true;stop=false;records=[];$('report').textContent='';$('run').disabled=true;$('stop').disabled=false;$('save').disabled=true;
@@ -27,7 +28,7 @@ $('run').onclick=async()=>{
     const adapter=await navigator.gpu?.requestAdapter();
     if(!adapter) throw new Error('WebGPU unavailable');
     device=await adapter.requestDevice({requiredLimits:{maxStorageBufferBindingSize:adapter.limits.maxStorageBufferBindingSize,maxBufferSize:adapter.limits.maxBufferSize}});
-    solver=new SpectralSolver(device,{dimensions:dims,dx:p.dx,dt:p.dt,gamma:p.gamma,lsat:p.lsat,exy:p.exy,ez:p.ez,spectralFilter:p.spectralFilter});
+    solver=new SpectralSolver(device,{dimensions:dims,dx:p.dx,dt:p.dt,gamma:p.gamma,lsat:p.lsat,exy:p.exy,ez:p.ez,spectralFilter:p.spectralFilter,polarRegularization:p.polarRegularization});
     const seed=initialState(p);solver.setState(seed.phi,seed.u);
     if(!view){view=createScene(stage);view.camera.position.set(1,3,1.3);view.controls.enableDamping=false;view.controls.addEventListener('change',()=>view.renderer.render(view.scene,view.camera));
       new ResizeObserver(()=>{if(!stage.clientWidth||!stage.clientHeight)return;view.camera.aspect=stage.clientWidth/stage.clientHeight;view.camera.updateProjectionMatrix();view.renderer.setSize(stage.clientWidth,stage.clientHeight);view.render();}).observe(stage);}
