@@ -53,3 +53,5 @@ Einmalig unter Settings → Pages → Build and deployment → Source „GitHub 
 1. G. Demange, H. Zapolsky, R. Patte, M. Brunel: „A phase field model for snow crystal growth in three dimensions“, npj Computational Materials 3, 15 (2017). https://www.nature.com/articles/s41524-017-0015-1
 2. K. G. Libbrecht: snowcrystals.com. http://snowcrystals.com/
 3. R-Paket `snowflakes`, Vignette. https://cran.r-project.org/web/packages/snowflakes/vignettes/snowflakes.html
+
+We are also studying [monman53’s snowflake simulator](https://github.com/monman53/snowflake), which uses the lattice model of Gravner and Griffeath, and [Vivian Wu’s Snowflake Generator](https://viviariums.com/projects/snowflake/), a shader-based visual design. Both are inspiring references for growth and presentation; they use different approaches from the three-dimensional phase-field solver. For a future snowfall view, [SnowSystemThreeJS by achrefelouafi](https://github.com/achrefelouafi/SnowSystemThreeJS) is a further visual reference.
