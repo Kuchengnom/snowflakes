@@ -28,3 +28,20 @@ Die gespeicherte Übersicht enthält die ersten beiden Zeitpunkte der Läufe.
 Das Skript berechnet bis t = 5 und benötigt dafür mehrere Minuten je Modus.
 
 Bei t = 5 beträgt der Unterschied im Phasenfeld für sin² RMS 0,000118 und maximal 0,00352. Für Kappe 0,25 sind es RMS 0,000397 und maximal 0,01094. Für Kappe 0,0625 sind es RMS 0,0167 und maximal 0,589. Alle Felder blieben bis t = 5 endlich. Zwei Zeitschritte erlauben keine Bestimmung der Konvergenzordnung.
+
+## Größeres Wachstumsscreening
+
+Mit der Kappe 0,25 lief die Simulation auf 128 × 128 × 64 Zellen
+bei Δx = 0,8 und Δt = 0,0125 bis t = 50. Alle anderen Parameter
+entsprechen dem Vergleich oben. Die Forschungsansicht `grow.html` kann
+diesen Lauf mit der Einstellung „Smooth polar cap“ und Kappenbreite 0,25
+bei den Zeitpunkten 25 und 50 wiederholen.
+
+[Messwerte](results/polar-cap25-large.json) und [3D-Ansicht bei t = 50](results/polar-cap25-large-t50.png)
+zeigen eine weiterhin geschlossene, gelappte Platte. Beide Zeitpunkte
+blieben endlich und ohne Kontakt mit einer Gitterfläche. Bei t = 50
+reicht das Eis aber von z = 1 bis 62 bei 64 Zellen. Die eine freie
+Zelllage je Seite reicht für einen belastbaren Referenzvergleich nicht aus.
+Der Lauf ist
+ein Formscreening. Eine Zeitschritt- und Gitterverfeinerung bei dieser
+Auflösung steht aus.
