@@ -539,10 +539,16 @@
     reset,
   };
   if (typeof ResizeObserver === 'function') {
+    // The fallback canvas is initially hidden until the GPU stage is removed.
+    if (canvas) new ResizeObserver(() => {
+      if (mode === 'schematic') updateReadout();
+    }).observe(canvas);
     Object.values(trackElements).forEach((element) => {
       if (element) new ResizeObserver(render).observe(element);
     });
   }
+  // Ohne WebGPU (z. B. iOS vor 26) direkt mit der schematischen Ansicht starten
+  if (modeSelect && !navigator.gpu && modeSelect.value === 'gpu') modeSelect.value = 'schematic';
   if (modeSelect) mode = modeSelect.value || 'gpu';
   loadPreset(presetId);
 })();

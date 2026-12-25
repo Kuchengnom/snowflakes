@@ -1,21 +1,21 @@
-# Snowflakes — review of artistic and scientific claims
+# Snowflakes. Review of artistic and scientific claims
 
-This review covers the concept note’s art history and physical analogies. The first edition uses seven days of local weather at the minter’s chosen location across four observation windows. Transaction counts belong only to Study 01. No comprehensive novelty search was performed.
+This review checks the art history and the physical analogies in the concept note. The first edition grows each crystal from seven days of local weather at the place the minter chooses, read in four observation windows. Transaction counts appear only in Study 01. The review did not include a systematic novelty search.
 
 ## Findings
 
 | Claim in the draft | Evidence and revision |
 | --- | --- |
-| A crystal records its environment | Temperature and ice supersaturation strongly influence habit, alongside other conditions. A crystal’s shape cannot uniquely recover its weather history. Γ and u are model parameters, and translating station observations into growth parameters is an artistic choice (Libbrecht, 2005, 2021). |
-| Slow growth produces more refined crystals | Low supersaturation can favor compact faceted forms under suitable conditions. Growth rate, morphology and branching depend on multiple conditions. Low blockchain fees or longer intervals do not establish greater physical fidelity or beauty. State refinement as an aesthetic intention and test it with renders. |
-| Haacke’s *Condensation Cube* | MOCA dates the work 1963–1965. Its changing condensation is a useful precedent for environmental process. The digital crystal’s finite duration is a proposed distinction (The Museum of Contemporary Art, Los Angeles, n.d.). |
-| Opałka’s counting paintings | The series began in 1965. The 1% addition of white to successive backgrounds began in 1972. Avoid implying it was present from the first canvas (Pinault Collection, n.d.). |
-| LeWitt, Burnham and Galanter | The conceptual links are plausible readings. LeWitt discusses execution of an idea, Burnham relationships in systems, and Galanter autonomous systems in generative art. Verify quotation wording and page numbers against the edition cited before using direct quotations. Paraphrase meanwhile (LeWitt, 1967; Burnham, 1968; Galanter, 2003). |
-| *Quantum* was the first NFT | McCoy’s 2014 Namecoin work is often described as an early or first NFT. The category and priority depend on the definition. Use “an early blockchain artwork” and cite the auction context. Avoid treating the later Ethereum registration as the original mint (Sotheby’s, 2021). |
-| Art Blocks and *Autoglyphs* | Art Blocks describes on-chain code and a mint-associated hash. MoMA describes deterministic output on load for *Chromie Squiggle* #9681. Larva Labs describes *Autoglyphs* as generated and stored on-chain. These are distinct from an off-chain 3D rendering backed by a ledger record (Art Blocks, n.d.; Larva Labs, n.d.; The Museum of Modern Art, n.d.). |
-| w1nt3r’s *Snowflake* | The project description identifies a cellular automaton. It is a relevant comparison, but do not claim exhaustive novelty or establish its precise seed mechanics without checking its published code (w1nt3r, n.d.). |
-| “Mining as procedural design” | Solana uses proof of stake with a proof-of-history clock. “Mining” risks implying proof of work. Describe the ledger as a record of weather submissions. Distinguish slot order from elapsed wall time. |
-| The record is permanent and replayable | Ledger records and off-chain files have different availability guarantees. A checkpoint hash proves agreement with a committed value only when a defined state can be reproduced. Treat visual previews as interpretations until a deterministic reference implementation is validated. |
+| A crystal records its environment | Temperature and supersaturation over ice strongly influence habit, but they are not the only conditions. The weather history cannot be read back uniquely from a crystal's shape. Γ and u are model parameters. How station observations become growth parameters is an artistic choice (Libbrecht, 2005, 2021). |
+| Slow growth produces more refined crystals | Under suitable conditions, low supersaturation can favor compact faceted forms. Growth rate, habit and branching still depend on several conditions at once. Low blockchain fees or longer intervals do not make a crystal more physically faithful or more beautiful. Present refinement as an aesthetic intention and test it with renders. |
+| Haacke's *Condensation Cube* | MOCA dates the work 1963–1965. Its changing condensation is a fitting precedent for a work shaped by its environment. The finite duration of the digital crystal is the proposed difference (The Museum of Contemporary Art, Los Angeles, n.d.). |
+| Opałka's counting paintings | The series began in 1965. Opałka started adding 1% white to each new background in 1972. Do not imply that he did so from the first canvas (Pinault Collection, n.d.). |
+| LeWitt, Burnham and Galanter | The links are plausible readings. LeWitt writes about executing an idea, Burnham about relations within systems, and Galanter about autonomous systems in generative art. Before quoting any of them directly, check the wording and page numbers against the cited edition. Until then, paraphrase (LeWitt, 1967; Burnham, 1968; Galanter, 2003). |
+| *Quantum* was the first NFT | McCoy's 2014 Namecoin work is often called an early or the first NFT; which it is depends on the definition. Write "an early blockchain artwork" and cite the auction. Do not treat the later Ethereum registration as the original mint (Sotheby's, 2021). |
+| Art Blocks and *Autoglyphs* | Art Blocks describes on-chain code and a mint-associated hash. MoMA describes deterministic output on load for *Chromie Squiggle* #9681. Larva Labs describes *Autoglyphs* as generated and stored on-chain. All three differ from an off-chain 3D rendering that a ledger record backs (Art Blocks, n.d.; Larva Labs, n.d.; The Museum of Modern Art, n.d.). |
+| w1nt3r's *Snowflake* | The project description names a cellular automaton, which makes it a relevant comparison. Do not claim novelty against all prior work, and do not describe how its seed works without reading its published code (w1nt3r, n.d.). |
+| "Mining as procedural design" | Solana uses proof of stake with a proof-of-history clock, so "mining" suggests proof of work. Describe the ledger as a record of weather submissions, and keep slot order apart from elapsed wall-clock time. |
+| The record is permanent and replayable | Ledger records and off-chain files stay available under different guarantees. A checkpoint hash shows agreement with a committed value only if the state can be reproduced exactly. Until a deterministic reference implementation has been validated, treat visual previews as interpretations. |
 
 ## References
 
@@ -35,7 +35,7 @@ Libbrecht, K. G. (2021). *Snow crystals* [Preprint]. arXiv. https://arxiv.org/ab
 
 Pinault Collection. (n.d.). *Opalka 1965/1*. https://lesoeuvres.pinaultcollection.com/en/artwork/opalka-19651
 
-Sotheby’s. (2021). *Kevin McCoy, Quantum* [Auction lot]. https://www.sothebys.com/en/buy/auction/2021/natively-digital-a-curated-nft-sale-2/quantum
+Sotheby's. (2021). *Kevin McCoy, Quantum* [Auction lot]. https://www.sothebys.com/en/buy/auction/2021/natively-digital-a-curated-nft-sale-2/quantum
 
 The Museum of Contemporary Art, Los Angeles. (n.d.). *Condensation cube*. https://www.moca.org/artworks/condensation-cube
 

@@ -1,4 +1,4 @@
-import {PhaseFieldSolver,D_TILDE} from '../../prototype/src/sim/solver.js';
+import {PhaseFieldSolver,D_TILDE} from '../../prototype/src/sim/experimental-solver.js';
 
 // Fourier modes are eigenvectors of the periodic centered Laplacian.
 // The exact discrete eigenvalue checks all six boundary faces as well.

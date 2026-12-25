@@ -1,4 +1,4 @@
-import {PhaseFieldSolver, stableDt} from '../../prototype/src/sim/solver.js';
+import {PhaseFieldSolver, stableDt} from '../../prototype/src/sim/experimental-solver.js';
 import {measure, range} from './metrics.js';
 const $=id=>document.getElementById(id);
 const keys=['nx','ny','nz','dx','dt','end','gamma','u0','lsat','exy','ez','seedRadius','seedHalfHeight'];

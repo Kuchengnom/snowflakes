@@ -15,7 +15,7 @@ const send=(method,params)=>new Promise(r=>{let i=++id;pending.set(i,r);ws.send(
 await send('Runtime.enable',{});await sleep(1000);
 const expression=`(async()=>{
 const {SpectralSolver}=await import('/prototype/src/sim/spectral-gpu.js');
-const {initialState}=await import('/prototype/src/sim/solver.js');
+const {initialState}=await import('/prototype/src/sim/experimental-solver.js');
 const {measure,range}=await import('/tests/phase-reference/metrics.js');
 const ad=await navigator.gpu.requestAdapter(),lim=ad.limits,dev=await ad.requestDevice({requiredLimits:{maxStorageBufferBindingSize:lim.maxStorageBufferBindingSize,maxBufferSize:lim.maxBufferSize}});
 const p={nx:64,ny:64,nz:32,dx:.8,gamma:.5,lsat:1.6,u0:.8,exy:.2,ez:.05,seedRadius:8,seedHalfHeight:1};

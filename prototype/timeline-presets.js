@@ -40,7 +40,8 @@
     select.add(new Option(id + ' · ' + name, id));
     window.formRecipes[id] = {gamma: track(gamma), u: track(u), hold: true, detail};
   });
-  select.value = "9";
+  const requested = new URLSearchParams(location.search).get('preset');
+  select.value = Object.hasOwn(window.formRecipes, requested) ? requested : '9';
 
 })();
 

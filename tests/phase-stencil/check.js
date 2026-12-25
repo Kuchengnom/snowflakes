@@ -1,5 +1,5 @@
 import {checkPeriodic} from './periodic.js';
-import {PhaseFieldSolver, LAMBDA, D_TILDE} from '../../prototype/src/sim/solver.js';
+import {PhaseFieldSolver, LAMBDA, D_TILDE} from '../../prototype/src/sim/experimental-solver.js';
 
 const output = document.querySelector('#result');
 const report = [];

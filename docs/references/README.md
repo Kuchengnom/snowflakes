@@ -1,6 +1,6 @@
 # Fundstellen zu Kristallformen
 
-Kenneth G. Libbrecht, *Snow Crystals* (2019/2021). [Lokales PDF](1910.06389.pdf) · [arXiv](https://arxiv.org/abs/1910.06389)
+Kenneth G. Libbrecht, *Snow Crystals* (2019/2021). [PDF](https://arxiv.org/pdf/1910.06389) · [arXiv](https://arxiv.org/abs/1910.06389)
 
 Kapitel 10 ordnet beobachtete Schneekristalle nach Form und Wachstumsmerkmalen. Die erste Spalte nennt die gedruckte Seite. Im PDF-Betrachter liegt die Stelle jeweils eine Seite weiter.
 

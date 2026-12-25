@@ -1,4 +1,4 @@
-import {horizontalBoundaries} from '../prototype/src/sim/solver.js';
+import {horizontalBoundaries} from '../prototype/src/sim/experimental-solver.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 const exy=.2,ez=.05,table=horizontalBoundaries(exy,ez);

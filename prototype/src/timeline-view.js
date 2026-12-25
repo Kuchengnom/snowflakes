@@ -197,6 +197,7 @@ async function pump() {
       if (playing) editor.frameDone(actual);
       if (container.dataset.boundaryContact === 'true') {
         editor.stop();
+        editor.frameDone(actual);
         status.textContent = 'Gitterrand erreicht bei ' + actual.toFixed(1) + ' % · Oberfläche dort künstlich geschlossen. Früheren Zeitpunkt wählen.';
         modelState('Gitterrand erreicht: Das Modell ist am Rand abgeschnitten.', true);
         break;

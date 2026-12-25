@@ -1,4 +1,4 @@
-import {PhaseFieldSolver} from '../../prototype/src/sim/solver.js';
+import {PhaseFieldSolver} from '../../prototype/src/sim/experimental-solver.js';
 const output=document.getElementById('result');
 function errors(a,b) {
   let sum=0,max=0;

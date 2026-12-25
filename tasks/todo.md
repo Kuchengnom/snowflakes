@@ -198,3 +198,13 @@ Konzept und Referenzen in 89b5308, lokale Mint-Probe in 430bd4f und README in 06
 ### Review
 
 Experimentelle Polkappe und Präzisionsprüfung in 3428423, Flusssteifigkeitsdiagnose in 264a074 und frühe GPU-Vergleiche in 158732c gesichert. Breite Polkappe erreicht t=50 nur als geschlossene Platte und mit einer Zelllage z-Randabstand. Kein validierter verzweigter 3D-Kristall; Referenzsupplement und 3D-Regularisierung bleiben offen.
+
+## PR #14 integration
+- [x] Preserve current main and review unique changes on pr-1.
+- [x] Integrate independent growth experiments, English README and research notes.
+- [x] Test site, light/dark mode, mobile fallback, timeline and numerical checks.
+- [ ] Update the PR branch and verify mergeability.
+
+### Review
+
+The integrated build retains the shared solver, system theme, mobile controls and Study 01 fallback. The research solver has a separate module. Chrome checks covered desktop themes and persistence, emulated phone layouts, the WebGL fallback, schematic view, branched example, grid contact, five WebGPU suites, saves, ZIP and GLB replay. The static site built. All 13 Node and 16 Python checks passed. The full 30-run preset suite reproduced the six known field failures on main. No physical iPhone test or new long-duration research run was performed.

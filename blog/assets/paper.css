@@ -1,0 +1,138 @@
+/* Research-paper layout for Snowflakes Lab Notes.
+   System serif fonts only: no web fonts, no external requests. */
+
+:root {
+  --paper: #fdfcf8;
+  --ink: #1b1b1b;
+  --muted: #5d5d5d;
+  --rule: #c9c6bd;
+  --link: #1f4e79;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 18px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  line-height: 1.55;
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--link); text-decoration-thickness: 0.06em; text-underline-offset: 0.15em; }
+
+.masthead {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;
+  max-width: 44rem; margin: 0 auto; padding: 1.25rem 1.5rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  font-variant: small-caps; letter-spacing: 0.04em; font-size: 0.9rem;
+}
+.masthead > a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.masthead nav { color: var(--muted); }
+.masthead nav a { color: var(--muted); text-decoration: none; }
+.masthead nav a:hover { color: var(--link); text-decoration: underline; }
+.masthead nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+.paper { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
+
+/* ---------- title block ---------- */
+.title-block { text-align: center; margin-bottom: 2rem; }
+.kicker { font-variant: small-caps; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 0.5rem; }
+.title-block h1 { font-size: 1.85rem; line-height: 1.2; font-weight: 600; margin: 0 0 0.5rem; text-wrap: balance; }
+.subtitle { font-style: italic; font-size: 1.1rem; margin: 0 0 1rem; color: #333; text-wrap: balance; }
+.byline { margin: 0; font-size: 1.05rem; }
+.dateline { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- abstract ---------- */
+.abstract {
+  margin: 0 auto 2.5rem; max-width: 36rem; font-size: 0.92rem;
+  padding: 1rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.abstract h2 { font-size: 0.95rem; text-align: center; font-variant: small-caps; letter-spacing: 0.08em; margin: 0 0 0.5rem; font-weight: 600; }
+.abstract p { text-align: justify; hyphens: auto; margin: 0 0 0.5rem; }
+.abstract .keywords { margin-top: 0.75rem; }
+
+/* ---------- body and numbered sections ---------- */
+.body { counter-reset: h2; }
+.body p, .body li { text-align: justify; hyphens: auto; }
+.body p { margin: 0 0 0.9rem; }
+.body h2 { counter-reset: h3; counter-increment: h2; font-size: 1.25rem; font-weight: 600; margin: 2.25rem 0 0.75rem; }
+.body h2::before { content: counter(h2) ".\2002"; }
+.body h3 { counter-increment: h3; font-size: 1.05rem; font-weight: 600; font-style: italic; margin: 1.5rem 0 0.5rem; }
+.body h3::before { content: counter(h2) "." counter(h3) "\2002"; font-style: normal; }
+.body h2.unnumbered { counter-increment: none; }
+.body h2.unnumbered::before, .body h3.unnumbered::before { content: none; }
+.body h3.unnumbered { counter-increment: none; }
+/* Menu documents (model, log, AI use) keep their own heading structure. */
+.doc h2::before, .doc h3::before { content: none; }
+
+.body ol, .body ul { padding-left: 1.5rem; }
+.body li { margin-bottom: 0.3rem; }
+
+blockquote { margin: 1rem 2rem; font-size: 0.95rem; color: #333; }
+
+code { font-family: var(--mono); font-size: 0.82em; }
+pre { font-family: var(--mono); font-size: 0.78rem; line-height: 1.45; background: #f3f1ea; border: 1px solid #e3e0d6; padding: 0.75rem 1rem; overflow-x: auto; }
+pre code { font-size: inherit; }
+
+.equation { text-align: center; margin: 1rem 0; font-style: italic; overflow-x: auto; }
+
+/* ---------- figures and tables (APA 7 layout: number, title, content, note) ---------- */
+figure { margin: 1.75rem 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+figcaption, .table-caption { margin: 0 0 0.5rem; font-size: 0.92rem; text-align: left; }
+.fig-label { display: block; font-weight: 700; }
+.fig-title { display: block; font-style: italic; }
+p.note { font-size: 0.85rem; color: #333; margin-top: -1rem; margin-bottom: 1.5rem; }
+
+.table-wrap { overflow-x: auto; margin: 0 0 1.5rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: lining-nums tabular-nums; }
+thead th { border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--ink); font-weight: 600; text-align: left; }
+tbody tr:last-child td { border-bottom: 1.5px solid var(--ink); }
+th, td { padding: 0.3rem 0.6rem; vertical-align: top; }
+
+/* ---------- references and disclosure ---------- */
+.sec-references p, .sec-references li { text-align: left; padding-left: 2em; text-indent: -2em; margin: 0 0 0.6rem; font-size: 0.92rem; hyphens: none; overflow-wrap: anywhere; }
+.sec-references ol, .sec-references ul { list-style: none; padding-left: 0; }
+
+.sec-ai-use-disclosure, .sec-ai-use-statement {
+  margin-top: 2.5rem; padding: 1rem 1.25rem; border: 1px solid var(--rule); background: #f6f4ee; font-size: 0.9rem;
+}
+.sec-ai-use-disclosure h2, .sec-ai-use-statement h2 { margin-top: 0; font-size: 1rem; }
+
+.cite { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.88rem; }
+.cite h2 { font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.06em; margin: 0 0 0.4rem; }
+.cite p { padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; }
+
+/* ---------- index ---------- */
+.toc { list-style: none; padding: 0; margin: 0; }
+.toc li { padding: 1.25rem 0; border-top: 1px solid var(--rule); }
+.toc li:last-child { border-bottom: 1px solid var(--rule); }
+.toc h2 { font-size: 1.3rem; font-weight: 600; margin: 0.2rem 0; line-height: 1.25; }
+.toc h2 a { color: var(--ink); text-decoration: none; }
+.toc h2 a:hover { text-decoration: underline; }
+.toc-date, .toc-authors { margin: 0; color: var(--muted); font-size: 0.88rem; }
+.toc-date { font-variant: small-caps; letter-spacing: 0.04em; }
+.toc-abstract { margin: 0.5rem 0 0; font-size: 0.95rem; text-align: justify; hyphens: auto; }
+
+.colophon { max-width: 44rem; margin: 0 auto; padding: 1rem 1.5rem 2.5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.8rem; }
+
+@media (max-width: 36rem) {
+  html { font-size: 16px; }
+  .body p, .body li, .abstract p { text-align: left; }
+}
+
+@media print {
+  .masthead nav, .colophon { display: none; }
+  body { background: #fff; }
+  a { color: inherit; }
+  figure { break-inside: avoid; }
+}

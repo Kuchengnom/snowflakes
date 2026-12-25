@@ -1,4 +1,4 @@
-import { stableDt } from './solver.js';
+import { BOUNDARY, DEFAULTS, stableDt } from './solver.js';
 
 // A fixed simulation lattice makes a timeline replay independent of playback
 // frame rate, scrubbing chunk size, and the values currently on screen.
@@ -7,7 +7,7 @@ const STEPS_PER_PERCENT = TIMELINE_STEPS / 100;
 const PARAMETER_INTERVAL_STEPS = STEPS_PER_PERCENT;
 const MAX_STEPS_PER_ADVANCE = 20;
 const DX = 0.8;
-const SIMULATION_TIME = TIMELINE_STEPS * stableDt(DX, 5, 0.7);
+
 
 const cappedColumn = {
   nx: 40,
@@ -20,6 +20,10 @@ const cappedColumn = {
   seedRadius: 3,
   seedHalfHeight: 2,
 };
+
+// Use the most restrictive Γ on the track so a change of habit never
+// changes the amount of simulated time represented by a step.
+const dt = stableDt({ ...DEFAULTS, ...cappedColumn, gamma: 5 });
 
 function nextKeyAfter(keyTimes, time) {
   if (!keyTimes) return Infinity;
@@ -50,20 +54,17 @@ export class TimelineGrowth {
   }
 
   async reset(presetId = '14', sample = () => ({ gamma: 5, u: 0.8 }), boundaryMode = 'closed') {
-    await this.solver.waitForIdle();
+    if (this.solver.busy) await this.solver.device.queue.onSubmittedWorkDone();
     this.presetId = String(presetId);
     const initial = sample(0);
     const gamma = this.clampGamma(initial.gamma);
     const u0 = this.clampHumidity(initial.u);
-    const dt = stableDt(cappedColumn.dx, 5, 0.7);
     this.solver.reset({
       ...cappedColumn,
       gamma,
       u0,
       dt,
-      boundaryMode,
-      fixedDt: true,
-      maxGamma: 5,
+      boundary: BOUNDARY[boundaryMode] ?? BOUNDARY.closed,
     });
     this.time = 0;
     this.activeSegment = null;
@@ -117,14 +118,13 @@ export class TimelineGrowth {
 
     // Parameter values are sampled at a canonical one-percent lattice point.
     // Small seeks therefore resume the same segment without shifting its ramp.
-    const completed = await this.solver.run(count, {
-      gamma: this.activeSegment.gamma,
-      u0: this.activeSegment.u0,
-    });
-    if (completed) {
-      this.time = Math.min(100, this.solver.steps / STEPS_PER_PERCENT);
-      if (this.solver.steps >= this.activeSegment.endStep) this.activeSegment = null;
+    const { gamma, u0 } = this.activeSegment;
+    if (gamma !== this.solver.params.gamma || u0 !== this.solver.params.u0) {
+      this.solver.update({ gamma, u0 });
     }
+    await this.solver.run(count);
+    this.time = Math.min(100, this.solver.steps / STEPS_PER_PERCENT);
+    if (this.solver.steps >= this.activeSegment.endStep) this.activeSegment = null;
     return this.state();
   }
 
@@ -141,8 +141,8 @@ export class TimelineGrowth {
 
 export const TIMELINE_CONFIG = Object.freeze({
   steps: TIMELINE_STEPS,
-  simulationTime: SIMULATION_TIME,
-  dt: stableDt(DX, 5, 0.7),
+  simulationTime: TIMELINE_STEPS * dt,
+  dt,
   maximumStepsPerAdvance: MAX_STEPS_PER_ADVANCE,
   grid: Object.freeze({ nx: cappedColumn.nx, ny: cappedColumn.ny, nz: cappedColumn.nz, dx: DX }),
 });

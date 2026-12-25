@@ -1,4 +1,4 @@
-import {PhaseFieldSolver} from '../../prototype/src/sim/solver.js';
+import {PhaseFieldSolver} from '../../prototype/src/sim/experimental-solver.js';
 
 const output = document.querySelector('#result');
 const report = [];

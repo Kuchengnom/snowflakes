@@ -1,5 +1,5 @@
 import {SpectralSolver} from '../../prototype/src/sim/spectral-gpu.js';
-import {initialState} from '../../prototype/src/sim/solver.js';
+import {initialState} from '../../prototype/src/sim/experimental-solver.js';
 import {measure, range} from '../phase-reference/metrics.js';
 
 const $=id=>document.getElementById(id);

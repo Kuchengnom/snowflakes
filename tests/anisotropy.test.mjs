@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {horizontalBoundaries} from '../prototype/src/sim/solver.js';
+import {horizontalBoundaries} from '../prototype/src/sim/experimental-solver.js';
 
 test('isotropic and subcritical values have no missing orientations', () => {
   for (const [exy, ez] of [[0, 0], [0.01, 0.05]]) {

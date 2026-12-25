@@ -1,7 +1,7 @@
 // Experimental periodic pseudo-spectral split corresponding to
 // tests/phase-spectral/reference.py. This is not the published solver.
 import { FFT3D } from './fft/fft3d.js';
-import { horizontalBoundaries } from './solver.js';
+import { horizontalBoundaries } from './experimental-solver.js';
 
 const THREADS = 128;
 const COMMON = /* wgsl */ `

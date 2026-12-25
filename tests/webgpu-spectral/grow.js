@@ -1,5 +1,5 @@
 import {SpectralSolver} from '../../prototype/src/sim/spectral-gpu.js';
-import {initialState} from '../../prototype/src/sim/solver.js';
+import {initialState} from '../../prototype/src/sim/experimental-solver.js';
 import {surfaceNets} from '../../prototype/src/render/surfacenets.js';
 import {createScene} from '../../prototype/src/render/scene.js';
 import {measure, range} from '../phase-reference/metrics.js';
