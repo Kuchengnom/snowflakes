@@ -1,0 +1,92 @@
+[
+  {
+    "polar_mode": "sin2",
+    "polar_cap": null,
+    "dt": 0.0005,
+    "time": 0.025,
+    "initial_phi_max": 2.87957785394255e-08,
+    "phi_rms": 1.628592685225379e-08,
+    "phi_max": 3.149599914209489e-08,
+    "finite": true
+  },
+  {
+    "polar_mode": "sin2",
+    "polar_cap": null,
+    "dt": 0.00025,
+    "time": 0.025,
+    "initial_phi_max": 2.87957785394255e-08,
+    "phi_rms": 1.6288619951637872e-08,
+    "phi_max": 3.1497103147870575e-08,
+    "finite": true
+  },
+  {
+    "polar_mode": "sin2",
+    "polar_cap": null,
+    "dt": 0.000125,
+    "time": 0.025,
+    "initial_phi_max": 2.87957785394255e-08,
+    "phi_rms": 1.6287142328315474e-08,
+    "phi_max": 3.1505157038758114e-08,
+    "finite": true
+  },
+  {
+    "polar_mode": "none",
+    "polar_cap": null,
+    "dt": 0.0005,
+    "time": 0.025,
+    "initial_phi_max": 2.87957785394255e-08,
+    "phi_rms": 0.0021367385384094464,
+    "phi_max": 0.022940301922785122,
+    "finite": true
+  },
+  {
+    "polar_mode": "none",
+    "polar_cap": null,
+    "dt": 0.00025,
+    "time": 0.025,
+    "initial_phi_max": 2.87957785394255e-08,
+    "phi_rms": 0.0025235785294445475,
+    "phi_max": 0.02850192712219457,
+    "finite": true
+  },
+  {
+    "polar_mode": "none",
+    "polar_cap": null,
+    "dt": 0.000125,
+    "time": 0.025,
+    "initial_phi_max": 2.87957785394255e-08,
+    "phi_rms": 0.0027407606904199756,
+    "phi_max": 0.024633721657166707,
+    "finite": true
+  },
+  {
+    "polar_mode": "cap",
+    "polar_cap": 0.0625,
+    "dt": 0.0005,
+    "time": 0.025,
+    "initial_phi_max": 2.87957785394255e-08,
+    "phi_rms": 1.779179515528686e-08,
+    "phi_max": 7.314547700865148e-08,
+    "finite": true
+  },
+  {
+    "polar_mode": "cap",
+    "polar_cap": 0.0625,
+    "dt": 0.00025,
+    "time": 0.025,
+    "initial_phi_max": 2.87957785394255e-08,
+    "phi_rms": 1.76720217403307e-08,
+    "phi_max": 6.930558110740392e-08,
+    "finite": true
+  },
+  {
+    "polar_mode": "cap",
+    "polar_cap": 0.0625,
+    "dt": 0.000125,
+    "time": 0.025,
+    "initial_phi_max": 2.87957785394255e-08,
+    "phi_rms": 1.764666747267524e-08,
+    "phi_max": 6.871688457144032e-08,
+    "finite": true
+  }
+]

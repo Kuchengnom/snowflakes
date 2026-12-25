@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowflakes · Verzweigter Kristall</title>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#e1efff;font:16px system-ui,sans-serif}header,main{max-width:1280px;margin:auto;padding:20px 28px}header{display:flex;align-items:baseline;gap:18px}a{color:#a7d9ff}h1{font:clamp(28px,4vw,48px) Georgia,serif;margin:0}p{color:#b4c8db;line-height:1.5}#stage{height:clamp(360px,60vh,750px);width:100%;border:1px solid #29394e;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at center,#1d3048,#0b1020 70%)}canvas{display:block;width:100%;height:100%;touch-action:none}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;padding:20px 0}label{display:grid;gap:7px}input{width:100%;accent-color:#98d6ff}button{background:#193149;color:#e1efff;border:1px solid #466480;border-radius:6px;padding:9px 16px;cursor:pointer}output{font-variant-numeric:tabular-nums;color:#a7d9ff}#status{min-height:1.5em}small{color:#b4c8db}
+</style>
+</head>
+<body>
+<header><a href="./timeline.html">← Kristallstudio</a><span>Snowflakes · Modellversuch</span></header>
+<main>
+<h1>Verzweigter Kristall</h1>
+<p>Ein ebenes hexagonales Zellmodell nach <a href="https://doi.org/10.1016/j.chaos.2004.06.071">Clifford A. Reiter (2005)</a>. Gefrorene Zellen werden als dünne Prismen dargestellt. Ziehen dreht das Modell, das Mausrad zoomt.</p>
+<div id="stage" aria-label="Drehbare 3D-Ansicht des Zellmodells"></div>
+<p id="status" role="status">Berechnung wird gestartet …</p>
+<div class="controls">
+<label>Diffusion α <output id="alpha-value"></output><input id="alpha" type="range" min="0.1" max="1" step="0.01" value="1"></label>
+<label>Wasserdampf β <output id="beta-value"></output><input id="beta" type="range" min="0.1" max="0.7" step="0.01" value="0.5"></label>
+<label>Aufnahme γ <output id="gamma-value"></output><input id="gamma" type="range" min="0" max="0.01" step="0.0001" value="0.0001"></label>
+<label>Schritte <output id="steps-value"></output><input id="steps" type="range" min="50" max="1500" step="50" value="1100"></label>
+</div>
+<button id="reset">Beispiel zurücksetzen</button>
+<p><small>Die Parameter gehören zum Zellmodell und sind unabhängig von Γ und u im Phasenfeldstudio. Die Dicke dient der Darstellung. Am Rand des Rechenfelds hält das Wachstum an.</small></p>
+</main>
+<script type="module" src="./branched.js"></script>
+</body>
+</html>

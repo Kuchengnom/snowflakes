@@ -28,6 +28,18 @@ export async function showFallback(reason, view) {
     const ext = Math.max(size.x, size.y, size.z);
     view.controls.target.set(0, 0, 0);
     view.camera.position.set(0, ext * 1.2, ext * 1.4);
+    // Keep the entire plate visible on narrow screens until the visitor takes control.
+    const distance = view.camera.position.length();
+    const fit = () => {
+      const canvas = view.renderer.domElement;
+      if (canvas.clientWidth) {
+        view.camera.position.setLength(distance * Math.max(1, canvas.clientHeight / canvas.clientWidth));
+      }
+    };
+    fit();
+    const resize = new ResizeObserver(fit);
+    resize.observe(view.renderer.domElement);
+    view.controls.addEventListener('start', () => resize.disconnect());
   } catch (e) {
     console.error(e);
     document.getElementById('fallback-reason').textContent =

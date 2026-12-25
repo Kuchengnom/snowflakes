@@ -539,6 +539,10 @@
     reset,
   };
   if (typeof ResizeObserver === 'function') {
+    // The fallback canvas is initially hidden until the GPU stage is removed.
+    if (canvas) new ResizeObserver(() => {
+      if (mode === 'schematic') updateReadout();
+    }).observe(canvas);
     Object.values(trackElements).forEach((element) => {
       if (element) new ResizeObserver(render).observe(element);
     });

@@ -45,6 +45,7 @@ function unzipStored(bytes) {
       console.log(download.suggestedFilename(), count / 3, 'triangles');
       return bytes;
     };
+    await page.selectOption('#form-preset','14');
     await page.selectOption('#vapour-boundary','reservoir');
     await page.fill('#key-time','32');
     await page.press('#key-time','Tab');
