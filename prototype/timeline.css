@@ -64,3 +64,8 @@ header { height:auto; min-height:48px; flex-wrap:wrap; padding-block:6px; gap:9p
   #open-library {margin-right:auto;font-size:12px}
   #library {padding:14px;font-size:13px}
 }
+
+#form-grid button span,#form-grid button small{display:block}
+#form-grid button small{margin-top:5px;color:var(--muted);font-size:10px;line-height:1.35}
+
+header .model-link{color:var(--blue);font-size:12px;white-space:nowrap}

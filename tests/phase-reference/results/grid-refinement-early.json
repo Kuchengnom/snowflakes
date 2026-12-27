@@ -1,0 +1,50 @@
+[
+  {
+    "scale": 1,
+    "dx": 0.8,
+    "dt": 0.00125,
+    "t": 1,
+    "finite": true,
+    "iceVolume": 643.0720000000001,
+    "edge": 0,
+    "diff": null
+  },
+  {
+    "scale": 1,
+    "dx": 0.8,
+    "dt": 0.00125,
+    "t": 5,
+    "finite": true,
+    "iceVolume": 1634.3040000000003,
+    "edge": 0,
+    "diff": null
+  },
+  {
+    "scale": 2,
+    "dx": 0.4,
+    "dt": 0.0003125,
+    "t": 1,
+    "finite": true,
+    "iceVolume": 643.5840000000002,
+    "edge": 0,
+    "diff": {
+      "phiRms": 0.012543831027518321,
+      "phiMax": 0.2704305937513709,
+      "changed": 24
+    }
+  },
+  {
+    "scale": 2,
+    "dx": 0.4,
+    "dt": 0.0003125,
+    "t": 5,
+    "finite": true,
+    "iceVolume": 1888.6400000000006,
+    "edge": 0,
+    "diff": {
+      "phiRms": 0.06396569699051378,
+      "phiMax": 1.0072694807313383,
+      "changed": 660
+    }
+  }
+]

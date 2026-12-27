@@ -1,0 +1,4 @@
+- For timeline markers, test dragging along each editable axis and inspect the resulting time and value. Test endpoints separately because they fix only the time coordinate.
+- Check the live base and mergeability of an open PR after publication. When solver branches diverge, verify the timeline against the current solver API and rerun replay checks.
+- Confirm what weather means for Snowflakes. The first edition follows real weather at the minter’s chosen location. Ledger activity was a synthetic rehearsal input only.
+- When the user requests incremental commits for the project, review and group all existing project work as well as current edits; explain unfinished or excluded items explicitly instead of assuming older work should remain uncommitted.

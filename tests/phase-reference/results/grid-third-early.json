@@ -1,0 +1,26 @@
+[
+  {
+    "scale": 2,
+    "dx": 0.4,
+    "dt": 0.0003125,
+    "t": 1,
+    "finite": true,
+    "iceVolume": 643.5840000000002,
+    "edge": 0,
+    "diff": null
+  },
+  {
+    "scale": 4,
+    "dx": 0.2,
+    "dt": 7.8125e-05,
+    "t": 1,
+    "finite": true,
+    "iceVolume": 643.1200000000001,
+    "edge": 0,
+    "diff": {
+      "phiRms": 0.0067755014341859664,
+      "phiMax": 0.2444531790097244,
+      "changed": 192
+    }
+  }
+]

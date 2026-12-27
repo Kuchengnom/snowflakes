@@ -15,7 +15,7 @@
   <script defer src="./timeline-start.js"></script>
 </head>
 <body>
-  <header><a href="../">Snowflakes</a><span>Kristallstudio</span><label class="picker">Ansicht <select id="growth-mode"><option value="weather">Wetter · Tropfenfall</option><option selected value="gpu">WebGPU-Simulation</option><option value="schematic">Schema</option></select></label><label class="form-picker">Dampfrand <select id="vapour-boundary" title="Geschlossen: u bestimmt den Startwert. Reservoir: u steuert auch den Dampf außerhalb des Gitters."><option value="closed">Geschlossen</option><option value="reservoir">Reservoir</option></select></label><label class="form-picker">Kristallform <select id="form-preset"><option value="classic">Klassisches Schneesymbol</option></select></label><button id="browse-forms">Formübersicht</button><button id="reset">Form zurücksetzen</button></header>
+  <header><a href="../">Snowflakes</a><span>Kristallstudio</span><label class="picker">Ansicht <select id="growth-mode"><option value="weather">Wetter · Tropfenfall</option><option selected value="gpu">WebGPU-Simulation</option><option value="schematic">Schema</option></select></label><label class="form-picker">Dampfrand <select id="vapour-boundary" title="Geschlossen: u bestimmt den Startwert. Reservoir: u steuert auch den Dampf außerhalb des Gitters."><option value="closed">Geschlossen</option><option value="reservoir">Reservoir</option></select></label><label class="form-picker">Kristallform <select id="form-preset"><option value="classic">Klassisches Schneesymbol</option></select></label><a class="model-link" href="./branched.html">Verzweigtes 3D-Beispiel</a><button id="browse-forms">Formübersicht</button><button id="reset">Form zurücksetzen</button></header>
   <dialog id="library" aria-labelledby="library-title">
     <div class="gallery-head"><h2 id="library-title">Meine Schneeflocken</h2><form method="dialog"><button>Schließen</button></form></div>
     <p id="snapshot"></p>
@@ -25,7 +25,7 @@
     <p><a style="color:inherit" href="./edition/index.html" target="_blank" rel="noopener">Studie 01 · Lokale NFT-Vorschau ansehen</a></p>
     <p id="model-info" role="status"></p>
     <h3>Timeline in diesem Browser speichern</h3>
-    <p>Beim Laden wird der Kristall bis zum gespeicherten Zeitpunkt neu berechnet. Beim Löschen der Websitedaten gehen die Einträge verloren.</p>
+    <p>Beim Laden wird der Kristall mit der aktuellen Solver-Version bis zum gespeicherten Zeitpunkt neu berechnet. Nach Solver-Änderungen kann die Form anders aussehen. Beim Löschen der Websitedaten gehen die Einträge verloren.</p>
     <form id="save-recipe">
       <input id="recipe-name" aria-label="Name der Schneeflocke" maxlength="80" required placeholder="Name der Schneeflocke">
       <button>Speichern</button>
@@ -35,7 +35,7 @@
   </dialog>
   <dialog id="form-gallery" aria-labelledby="gallery-title">
     <div class="gallery-head"><h2 id="gallery-title">Kristallform wählen</h2><form method="dialog"><button>Schließen</button></form></div>
-    <p>Die Nummern entsprechen <a href="https://arxiv.org/pdf/1611.03394#page=4" target="_blank" rel="noopener">Abb. 3 bei Demange et al.</a> Die Bilder zeigen die Zielformen. Jede Auswahl lädt die zugehörigen Γ- und u-Kurven in den Editor.</p>
+    <p>Die Nummern entsprechen <a href="https://arxiv.org/pdf/1611.03394#page=4" target="_blank" rel="noopener">Abb. 3 bei Demange et al.</a> Die Bilder sind schematische Zielformen. Jede Auswahl lädt die darunter angegebenen Γ- und u-Werte als bearbeitbare Kurven. Die 3D-Simulation verwendet denselben einfachen Startkeim; gleiche Kurven erzeugen daher gleiche Ergebnisse. Die Zielformen sind noch nicht für die 3D-Simulation validiert. Beim geschlossenen Dampfrand bestimmt u nur den Anfangswert; spätere u-Änderungen wirken nur mit Reservoir.</p>
     <div id="form-grid"></div>
   </dialog>
   <main>

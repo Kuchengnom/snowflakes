@@ -1,56 +1,43 @@
 # Snowflakes
 
-Generative Schneekristalle als NFT-Experiment. Die Kristalle wachsen nach dem 3D-Phasenfeldmodell von Demange et al. (2017). Blockchain-Daten steuern die Modellparameter: „Mining als prozedurales Design“.
+*An art project by Sebastian Haase*
 
-Das Experiment läuft offen in diesem Repository. Ergebnisse erscheinen auf GitHub Pages: https://kuchengnom.github.io/snowflakes/
+What would a week of weather look like if you could hold it in your hand?
 
-## Idee
+In **Snowflakes**, a small disc of ice grows into a digital crystal. For the first edition, I want to give you the seed while the shape is still anyone’s guess.
 
-Im Labor bestimmen Temperatur, Feuchte und Zeit, welche Form ein Schneekristall annimmt. Hier übernehmen Daten einer Blockchain diese Rolle, etwa Transaktionen, Coin-Preis und Bestätigungszeit. Gleiche Daten ergeben dieselbe Flocke; jede Flocke ist damit einzigartig und reproduzierbar.
+![Five views of the same simulated crystal as a small round seed grows into a pale, six-sided plate](prototype/edition/sequence.png)
 
-Modellparameter (nach dem Paper):
+*Study 01. The same crystal seen from the same angle at five stages of growth.*
 
-1. Γ: Wachstumsform, Stellvertreter für die Temperatur
-2. u₀: Übersättigung (Feuchte)
-3. L_sat: Anlagerungsrate
-4. ε_z: Anisotropie in z-Richtung
+## A week in one place
 
-Die Zuordnung Blockchain-Daten → Parameter ist noch offen und wird im Experiment-Log evaluiert. Die Kette ist nicht festgelegt (Standardannahme: Solana).
+When you start a snowflake, you choose a weather station near you. For the next seven days, the crystal takes its weather from that spot. You can leave on the morning train. The snowflake stays behind.
 
-## Fahrplan
+The week is divided into four observation periods. At the end of each one, the temperature and humidity recorded there guide the next stage of growth. Each layer of ice builds on the last. By the end of the week, you’ll have a 3D model you can turn in the light and a record of the weather it grew through.
 
-1. three.js/WebGPU-Prototyp des Phasenfeldmodells
-2. Datenmapping evaluieren, Abgrenzung zu bestehenden generativen NFT-Projekten
-3. Reproduzierbarkeit und Export (GLB, SVG, PNG)
-4. Mint-Konzept
+I’m curious how much of a place you’ll recognise in the finished crystal. If you and a friend start one on the same morning in different towns, when will you first see a difference?
 
-## Struktur
+## See where the project stands
 
-| Pfad | Inhalt |
-| --- | --- |
-| `prototype/` | three.js-Prototyp, statisch, ohne Build-Schritt |
-| `docs/model.md` | Modellgleichungen und Parameter |
-| `log/` | Experiment-Log, ein Eintrag pro Schritt (`YYYY-MM-DD-titel.md`) |
-| `blog/` | Blog „Lab Notes“: Einträge als Markdown in `blog/posts/`, Anleitung in `blog/README.md` |
-| `tools/build-blog.mjs` | Erzeugt die Site beim Deployment: Lab Notes als Startseite, Menüseiten aus `docs/` und `log/` (Node, ohne npm install) |
-| `docs/ai-use.md` | Protokoll der KI-Nutzung für die Offenlegung in Blogeinträgen |
-| `.github/workflows/pages.yml` | Deployment auf GitHub Pages |
+[**Try the growth studio**](https://kuchengnom.github.io/snowflakes/prototype/timeline.html) · [Read the artist’s proposal](docs/concept.md) · [Follow the lab notes](https://kuchengnom.github.io/snowflakes/)
 
-## Lokal starten
+The studio lets you change the growing conditions yourself. Try moving a point on the growth timeline earlier or later, then play it again. Watch what happens at the edges. The controls are in German, and the 3D simulation needs a browser with WebGPU.
 
-```sh
-python3 -m http.server 8000
-# http://localhost:8000/prototype/
-```
+The first edition is still in development. **Study 01** used invented data to test how a crystal grows and how to save it. The result was the broad, almost unbranched plate pictured above. You can [download the 3D model](prototype/edition/model.glb) or [explore the study files](prototype/edition/).
 
-Der Prototyp braucht einen Browser mit WebGPU (aktuelle Chromium-Versionen, Safari 26+, Firefox mit WebGPU).
+## What the token does
 
-## GitHub Pages einrichten
+The plan is to issue a digital token on Solana when you receive the seed. It will keep a record of the four observations and link to the finished artwork. The weather comes from the place you chose.
 
-Einmalig unter Settings → Pages → Build and deployment → Source „GitHub Actions“ wählen. Danach deployt jeder Push auf `main`.
+So far, I’ve tested issuing a token in a local simulation. There’s no public mint yet, and you don’t need a wallet to explore the project.
 
-## Quellen
+## A closer look
 
-1. G. Demange, H. Zapolsky, R. Patte, M. Brunel: „A phase field model for snow crystal growth in three dimensions“, npj Computational Materials 3, 15 (2017). https://www.nature.com/articles/s41524-017-0015-1
-2. K. G. Libbrecht: snowcrystals.com. http://snowcrystals.com/
-3. R-Paket `snowflakes`, Vignette. https://cran.r-project.org/web/packages/snowflakes/vignettes/snowflakes.html
+The studio draws on a [model of snow crystal growth](https://doi.org/10.1038/s41524-017-0015-1) by Demange and colleagues (2017). Choosing how to translate local weather into growing conditions is part of the artwork. A crystal can grow through a week of summer sunshine.
+
+We are also studying [monman53’s snowflake simulator](https://github.com/monman53/snowflake), which uses the lattice model of Gravner and Griffeath, and [Vivian Wu’s Snowflake Generator](https://viviariums.com/projects/snowflake/), a shader-based visual design. Both are inspiring references for growth and presentation; they use different approaches from the three-dimensional phase-field solver. For a future snowfall view, [SnowSystemThreeJS by achrefelouafi](https://github.com/achrefelouafi/SnowSystemThreeJS) is a further visual reference.
+
+- [Experiment log](https://kuchengnom.github.io/snowflakes/log/) — what worked and what went wrong, in German
+- [How the model works](docs/model.md) — the science behind the simulation, in German
+- [How the token and artwork fit together](docs/solana-program.md) — the proposed design and the first mint rehearsal

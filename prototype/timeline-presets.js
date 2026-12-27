@@ -40,7 +40,8 @@
     select.add(new Option(id + ' · ' + name, id));
     window.formRecipes[id] = {gamma: track(gamma), u: track(u), hold: true, detail};
   });
-  select.value = "14";
+  const requested = new URLSearchParams(location.search).get('preset');
+  select.value = Object.hasOwn(window.formRecipes, requested) ? requested : '9';
 
 })();
 
@@ -53,11 +54,16 @@
     if (grid.childElementCount) return;
     for (const option of Array.from(select.options).slice(1)) {
       const button = document.createElement('button');
+      const recipe = window.formRecipes[option.value];
       const canvas = document.createElement('canvas');
       canvas.setAttribute('aria-hidden', 'true');
-      button.append(canvas, document.createTextNode(option.text));
+      const label = document.createElement('span');
+      label.textContent = option.text;
+      const settings = document.createElement('small');
+      const describe = keys => keys.map(([time, value]) => `${time}%: ${value}`).join(' → ');
+      settings.textContent = `Γ ${describe(recipe.gamma)} · u ${describe(recipe.u)}`;
+      button.append(canvas, label, settings);
       grid.append(button);
-      const recipe = window.formRecipes[option.value];
       const at = (keys, t) => keys.findLast(([time]) => time <= t)[1];
       window.drawForm(canvas, 100, t => ({gamma: at(recipe.gamma, t), u: at(recipe.u, t)}), Number(option.value));
       button.onclick = () => {

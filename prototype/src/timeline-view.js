@@ -138,6 +138,21 @@ async function displaySurface(token) {
   if (generation !== token || !phi) return false;
   if (!phi.every(Number.isFinite)) throw new Error('Das Phasenfeld enthält ungültige Werte.');
   const {nx, ny, nz, dx} = growth.params;
+  // Surface Nets closes the mesh outside the grid. Flag ice on a box face so
+  // that this artificial closure cannot be mistaken for a crystal surface.
+  let boundaryContact = false;
+  for (let z = 0; z < nz && !boundaryContact; z++) {
+    for (let y = 0; y < ny && !boundaryContact; y++) {
+      for (let x = 0; x < nx; x++) {
+        if ((x === 0 || x === nx - 1 || y === 0 || y === ny - 1 || z === 0 || z === nz - 1)
+            && phi[x + nx * (y + ny * z)] > 0) {
+          boundaryContact = true;
+          break;
+        }
+      }
+    }
+  }
+  container.dataset.boundaryContact = String(boundaryContact);
   const surface = surfaceNets(phi, nx, ny, nz, dx);
   view.setSurface(surface);
   // Keep the entire specimen in view as its simulated extent grows.
@@ -180,6 +195,13 @@ async function pump() {
       if (!await displaySurface(token)) continue;
       const actual = growth.time;
       if (playing) editor.frameDone(actual);
+      if (container.dataset.boundaryContact === 'true') {
+        editor.stop();
+        editor.frameDone(actual);
+        status.textContent = 'Gitterrand erreicht bei ' + actual.toFixed(1) + ' % · Oberfläche dort künstlich geschlossen. Früheren Zeitpunkt wählen.';
+        modelState('Gitterrand erreicht: Das Modell ist am Rand abgeschnitten.', true);
+        break;
+      }
       status.textContent = 'WebGPU · Wachstum ' + actual.toFixed(1) + ' %' +
         (!playing && actual < goal ? ' von ' + goal.toFixed(1) + ' %' : '') +
         ' · Ziehen zum Drehen';

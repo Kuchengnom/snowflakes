@@ -28,3 +28,43 @@ From the repository root, run `python3 -m http.server 8734 --bind 127.0.0.1` and
 Demange, G., Zapolsky, H., Patte, R., & Brunel, M. (2017). A phase field model for snow crystal growth in three dimensions. *npj Computational Materials, 3*, Article 15. https://doi.org/10.1038/s41524-017-0015-1
 
 Libbrecht, K. G. (2021). *Snow crystals* (Version 2) [Preprint]. arXiv. https://doi.org/10.48550/arXiv.1910.06389
+
+## Branched example and solver update (20 December)
+
+The studio links to `prototype/branched.html`, a separate planar cellular model after Reiter (2005). It computes the ice pattern on a hexagonal grid and displays each frozen cell as a thin prism; the thickness is an illustrative extrusion, not a simulated third growth dimension. Its reproducible example is α = 1, β = 0.50, γ = 0.0001, 1,100 iterations and a radius-110 grid. It contains 5,695 frozen cells and does not reach the boundary. Radius 120 gives the same frozen cells; radius 90 reports boundary contact. The example is not controlled by the phase-field Γ/u timeline. Run `node --test tests/reiter.test.mjs` for replay, symmetry, domain and mesh checks.
+
+The studies below use `prototype/src/sim/experimental-solver.js` for the explicit finite-difference experiments. It applies the printed ½ coefficient and horizontal missing-orientation treatment. Its vertical treatment remains incomplete. The separate spectral solver imports its horizontal boundaries. The public studio continues to use `solver.js` with the shared stability calculation, regularization and k = 1 default described above.
+
+A Chrome WebGPU trial using Γ = 0.5, u = 0.7, Lsat = 1, εxy = 0.2, εz = 0.05, a 224 × 224 × 48 grid with dx = 0.8, a radius-8, half-height-1 seed, closed boundaries and dt ≈ 0.0189 remained finite and clear of grid faces to time 90. Its projection was still a filled plate, not a dendrite. A 128 × 128 × 40 comparison at time 55 changed ice volume by about 4% when dt was halved. This is not a spatial convergence study or a validated three-dimensional dendrite. Polar taper trials changed the field substantially and did not produce branches; no taper was adopted.
+
+Reiter, C. A. (2005). A local cellular model for snow crystal growth. *Chaos, Solitons & Fractals, 23*(4), 1111–1119. https://doi.org/10.1016/j.chaos.2004.06.071
+
+
+## Three-dimensional phase-field investigation (continued 20 December)
+
+The full 3D dendrite remains unvalidated. The reference's Fig. 1 uses the fern parameters Γ=0.5, u₀=0.8, Lsat=1.6, εxy=0.2 and εz=0.05; its horizontal simulations use periodic boundaries, dx=0.8 and a semi-implicit Fourier-spectral method. This implementation remains an explicit finite-difference method.
+
+The raw horizontal anisotropy is undefined at the vertical poles. With a 32×32×16 grid, dx=0.8 and a smooth seed with radius 8 and half-height 2 cells, at t≈0.2 the untapered run with dt≈0.0189 produced a 10.4-unit z ice extent; dt=0.001 produced 4.8 units. The diffusion-only timestep estimate is therefore not a stability guarantee. Phase clipping can conceal overshoot. An isolated no-clamp trial did not remove the long-run sensitivity.
+
+An **experimental**, opt-in `polarRegularization: 'sin2'` attenuates the horizontal anisotropy to zero at the poles while retaining it at the equator. Its analytic derivative avoids a small finite-difference angular increment. This changes the reference equation away from the equator and is not an exact implementation of the paper. Short-run GPU timestep refinement passes, but at t=50, dx=0.8 on a 160×160×48 grid, successive dt refinements 0.00125→0.000625→0.0003125 still yielded phase RMS differences 0.0216 and 0.0124, with 1,098 and 679 changed voxel signs, respectively. All runs were finite and clear of grid faces; the projections remained broad plates. These comparisons used no-flux boundaries and the smooth radius-8, half-height-1 seed.
+
+A separate combined spatial and temporal refinement at t=5 used equal physical domains and seeds: 64×64×24, dx=0.8, dt=0.00125 versus 128×128×48, dx=0.4, dt=0.0003125. Positive-phase voxel volume changed from 1,634.3 to 1,888.6 W₀³. Both runs were finite and clear of all faces. See [the recorded measurements](../tests/phase-reference/results/README.md) for settings, sampling method and limits.
+
+Periodic wrapping is available to experiments via `boundaryMode: 'periodic'`; it is not the default in the existing timeline. Independent WebGPU Fourier-mode stencil checks cover both fields and all periodic faces. The float64 CPU implementation and WebGPU agree within 5e-6 maximum absolute error through 100 short steps for the same modified stencil and periodic small-grid case. This checks implementation consistency, not physical accuracy. Run instructions are in `tests/phase-cpu/README.md`, `tests/phase-reference/README.md`, and `tests/polar-regularization/README.md`.
+
+The local periodic fern run with the experimental taper reached t=100 without face contact but produced a broad plate with two pronounced horizontal tips and shorter remaining directions, rather than the developed six-arm reference shape. At t=150 one positive-phase voxel touched a grid face; the run stopped. Its [measurements and assumptions](../tests/phase-reference/results/README.md) are recorded separately. A three-level combined dx/dt comparison at t=1 showed decreasing phase RMS differences, but the largest local discrepancy stayed around 0.24–0.27; it does not validate later morphology.
+
+A small CPU pseudo-spectral split has been started in `tests/phase-spectral/` as a research prototype. It is not the authors' unpublished splitting: it uses the sin² taper, a constant implicit Laplacian split and real-valued Fourier derivatives without de-aliasing. It passes a Fourier derivative test, a linear vapor-mode test and short-time dt refinement. It has not been tested for nonlinear growth at the reference scale or connected to the studio. It should not be used as evidence of a validated dendrite.
+
+## Spectral polar investigation (22 December, continued)
+
+The experimental CPU and WebGPU spectral solvers now offer a smooth polar cap
+as well as the earlier sin² and untapered modes. The cap matches the existing
+angular energy outside its chosen polar region, but it is a model modification,
+not a verified implementation of the paper's supplementary method. Short
+CPU/GPU consistency and seed-precision checks improved, while the actual phase
+flux still has sampled negative principal stiffness outside the cap. The
+horizontal missing-orientation treatment does not by itself guarantee
+ellipticity for this flux. See [the lab note](../log/2026-12-22-polsingularitaet.md)
+and [the stiffness diagnostic](../tests/phase-spectral/stiffness-scan.md) for
+methods and limits. A branched, reference-validated 3D demo remains open.

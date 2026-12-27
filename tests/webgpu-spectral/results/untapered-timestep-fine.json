@@ -1,0 +1,44 @@
+{
+  "p": {
+    "nx": 64,
+    "ny": 64,
+    "nz": 32,
+    "dx": 0.8,
+    "gamma": 0.5,
+    "lsat": 1.6,
+    "u0": 0.8,
+    "exy": 0.2,
+    "ez": 0.05,
+    "seedRadius": 8,
+    "seedHalfHeight": 1,
+    "spectralFilter": true,
+    "polarRegularization": "none"
+  },
+  "records": [
+    {
+      "dt": 0.00025,
+      "t": 1,
+      "vapour": {
+        "finite": true,
+        "min": 0.24207451939582825,
+        "max": 0.8082332015037537
+      },
+      "comparison": null
+    },
+    {
+      "dt": 0.000125,
+      "t": 1,
+      "vapour": {
+        "finite": true,
+        "min": 0.23468101024627686,
+        "max": 0.8077793717384338
+      },
+      "comparison": {
+        "phiRms": 0.008756572345422374,
+        "uRms": 0.0017472959058656328,
+        "phiMax": 0.33205267786979675,
+        "uMax": 0.053143203258514404
+      }
+    }
+  ]
+}
