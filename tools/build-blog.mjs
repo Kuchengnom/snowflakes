@@ -187,6 +187,7 @@ function apaSelfCitation(meta, url) {
 function articlePage(meta, html, slug) {
   const url = `${SITE.baseUrl}/blog/${slug}/`;
   const authors = (meta.authors ?? []).map(esc).join(', ');
+  const reviewers = (meta.reviewers ?? []).map(esc).join(', ');
   const keywords = Array.isArray(meta.keywords) ? meta.keywords : [];
   const body = `<main class="paper">
 <article>
@@ -195,6 +196,7 @@ function articlePage(meta, html, slug) {
   <h1>${esc(meta.title)}</h1>
   ${meta.subtitle ? `<p class="subtitle">${esc(meta.subtitle)}</p>` : ''}
   <p class="byline">${authors}</p>
+  ${reviewers ? `<p class="reviewers">Reviewed by ${reviewers}</p>` : ''}
   <p class="dateline"><time datetime="${esc(meta.date)}">${formatDate(meta.date)}</time>${meta.status ? ` · ${esc(meta.status)}` : ''}</p>
 </header>
 ${meta.abstract ? `<section class="abstract"><h2 class="unnumbered">Abstract</h2>${new Marked().parse(meta.abstract)}${keywords.length ? `<p class="keywords"><em>Keywords:</em> ${keywords.map(esc).join(', ')}</p>` : ''}</section>` : ''}
