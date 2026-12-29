@@ -49,6 +49,7 @@ a { color: var(--link); text-decoration-thickness: 0.06em; text-underline-offset
 .title-block h1 { font-size: 1.85rem; line-height: 1.2; font-weight: 600; margin: 0 0 0.5rem; text-wrap: balance; }
 .subtitle { font-style: italic; font-size: 1.1rem; margin: 0 0 1rem; color: #333; text-wrap: balance; }
 .byline { margin: 0; font-size: 1.05rem; }
+.reviewers { margin: 0.25rem 0 0; font-size: 0.9rem; }
 .dateline { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
 
 /* ---------- abstract ---------- */

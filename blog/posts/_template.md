@@ -4,6 +4,8 @@ subtitle: Optional one-line subtitle
 type: Lab note N
 authors:
   - Sebastian Haase
+reviewers:
+  - Model Version (Company), delete if there was no review
 date: 2026-01-01
 lang: en
 draft: true
@@ -47,4 +49,4 @@ Author, A. A., & Author, B. B. (Year). Title of the article. *Journal Name, Volu
 
 ## AI-use disclosure {-}
 
-Name each AI tool (model, company), what it did in this entry, and what the author did. See docs/ai-use.md.
+One short paragraph. Start with what the author decided, then name each AI tool (model, company) and what it did in this entry. Name AI reviewers too. Details go in docs/ai-use.md.
